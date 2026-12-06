@@ -135,11 +135,11 @@ we set a large threshold value using <code><a href="../reference/el_control.html
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;  expr        min          lq        mean      median         uq        max</span></span>
-<span><span class="co">#&gt;  n1e2    351.213    404.1185    467.3829    452.5955    533.695    793.465</span></span>
-<span><span class="co">#&gt;  n1e3    960.977   1114.7640   1237.7892   1208.3055   1324.664   2320.396</span></span>
-<span><span class="co">#&gt;  n1e4   8589.748  10211.5755  11951.3964  12237.6505  13082.820  18009.043</span></span>
-<span><span class="co">#&gt;  n1e5 183617.722 256572.7770 308085.7260 296252.9290 382432.706 446595.978</span></span>
+<span><span class="co">#&gt;  expr        min          lq        mean      median          uq       max</span></span>
+<span><span class="co">#&gt;  n1e2    433.029    464.3075    500.0195    480.1475    522.2655    641.97</span></span>
+<span><span class="co">#&gt;  n1e3   1051.785   1177.5955   2237.4129   1237.8685   1361.6795  95869.45</span></span>
+<span><span class="co">#&gt;  n1e4   8512.466  10039.9950  11496.3031  11597.4460  12262.1630  17155.92</span></span>
+<span><span class="co">#&gt;  n1e5 143314.525 245752.0235 291606.3742 287216.3380 366058.3615 477788.82</span></span>
 <span><span class="co">#&gt;  neval cld</span></span>
 <span><span class="co">#&gt;    100  a </span></span>
 <span><span class="co">#&gt;    100  a </span></span>
@@ -187,16 +187,16 @@ sizes.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result2</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;  expr        min          lq        mean      median         uq        max</span></span>
-<span><span class="co">#&gt;    p5    634.576    688.2705    749.5556    742.7905    812.805    888.202</span></span>
-<span><span class="co">#&gt;   p25   2073.472   2177.8490   2344.2616   2235.1295   2332.349   6115.459</span></span>
-<span><span class="co">#&gt;  p100  13444.410  15072.1080  16626.7137  15855.8845  18106.739  28571.482</span></span>
-<span><span class="co">#&gt;  p400 129232.846 142543.8940 160120.8781 153971.6495 172842.845 220731.517</span></span>
-<span><span class="co">#&gt;  neval cld</span></span>
-<span><span class="co">#&gt;    100 a  </span></span>
-<span><span class="co">#&gt;    100 a  </span></span>
-<span><span class="co">#&gt;    100  b </span></span>
-<span><span class="co">#&gt;    100   c</span></span>
+<span><span class="co">#&gt;  expr        min         lq       mean      median         uq        max neval</span></span>
+<span><span class="co">#&gt;    p5    676.204    712.672    749.152    734.4075    763.662   1225.369   100</span></span>
+<span><span class="co">#&gt;   p25   2170.616   2224.622   2474.199   2259.4620   2334.642   9903.886   100</span></span>
+<span><span class="co">#&gt;  p100  13297.348  14753.193  16309.061  16027.1630  17557.353  28195.906   100</span></span>
+<span><span class="co">#&gt;  p400 114541.741 128041.692 144552.922 135956.1755 151669.318 330893.222   100</span></span>
+<span><span class="co">#&gt;  cld</span></span>
+<span><span class="co">#&gt;  a  </span></span>
+<span><span class="co">#&gt;  a  </span></span>
+<span><span class="co">#&gt;   b </span></span>
+<span><span class="co">#&gt;    c</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">result2</span><span class="op">)</span></span></code></pre></div>
 <p><img src="performance_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 <p>On average, evaluating empirical likelihood with a 100000×10 or
