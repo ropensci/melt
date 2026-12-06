@@ -13,7 +13,7 @@ multiplier."><meta property="og:image" content="https://docs.ropensci.org/melt/l
 
     <a class="navbar-brand me-2" href="../index.html">melt</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.11.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -66,14 +66,21 @@ evaluation step as described in <a href="EL-class.html">EL</a>. Further, dependi
 form of \(g(X_i, \theta)\) and the constraint, the optimization problem
 can be nonconvex and have multiple local minima. For this reason, the
 package <span class="pkg">melt</span> only considers linear hypotheses and performs local
-minimization of \(l(\theta)\) using projected gradient descent method.
-With the orthogonal projection matrix \(P\) and a step size \(\gamma\),
-the algorithm updates \(\theta\) as
-$$\theta^{(k + 1)} \leftarrow \theta^{(k)} -
-  \gamma P \nabla l(\theta^{(k)}),$$
+minimization of \(l(\theta)\) with projected Gauss-Newton steps. With a
+matrix \(Z\) whose columns form an orthonormal basis of the null space
+of the constraint, the algorithm updates \(\theta\) as
+$$\theta^{(k + 1)} \leftarrow \theta^{(k)} + \alpha_k \Delta^{(k)},
+  \quad \Delta^{(k)} = -Z \left(Z^\top H_k Z\right)^{-1} Z^\top
+  \nabla l(\theta^{(k)}),$$
 where \(\nabla l(\theta^{(k)})\) denotes the gradient of \(l\) at
-\(\theta^{(k)}\). The first order optimality condition is
-\(P \nabla l(\theta) = 0\), which is used as the stopping criterion.</p>
+\(\theta^{(k)}\), \(H_k\) is a Gauss-Newton approximation of the
+Hessian corrected by quasi-Newton updates, and the step size
+\(\alpha_k\) is chosen by a backtracking line search. The constraint
+is imposed gradually along a path from the maximum empirical likelihood
+estimate, and parameter values outside the domain of the model are not
+accepted. When the Gauss-Newton step is not available, the projected
+gradient step \(-\gamma P \nabla l(\theta^{(k)})\) with the orthogonal
+projection matrix \(P\) and a step size \(\gamma\) is used instead.</p>
     </div>
     <div class="section level2">
     <h2 id="slots">Slots<a class="anchor" aria-label="anchor" href="#slots"></a></h2>

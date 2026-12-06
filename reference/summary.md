@@ -114,23 +114,23 @@ summary(fit2)
 #> 
 #> Parameter values under the null hypothesis:
 #> (Intercept)          wt 
-#>       37.29        0.00 
+#>       21.98        0.00 
 #> 
 #> Lagrange multipliers:
-#> [1] -109.51   14.62
+#> [1]  5.363 -1.800
 #> 
 #> Maximum EL estimates:
 #> (Intercept)          wt 
 #>      37.285      -5.344 
 #> 
-#> logL: -330.4 , logLR: -219.5 
-#> Chisq: 439.1, df: 1, Pr(>Chisq): < 2.2e-16
-#> Constrained EL: initialization failed 
+#> logL: -158.9 , logLR: -48.01 
+#> Chisq: 96.02, df: 1, Pr(>Chisq): < 2.2e-16
+#> Constrained EL: converged 
 #> 
 #> Coefficients:
-#>             Estimate Chisq Pr(>Chisq)    
-#> (Intercept)   37.285 443.3     <2e-16 ***
-#> wt            -5.344 439.1     <2e-16 ***
+#>             Estimate  Chisq Pr(>Chisq)    
+#> (Intercept)   37.285 149.72     <2e-16 ***
+#> wt            -5.344  96.02     <2e-16 ***
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 

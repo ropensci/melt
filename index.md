@@ -146,10 +146,10 @@ summary(fit_lm)
 #> 
 #> Parameter values under the null hypothesis:
 #> (Intercept)        disp          hp          wt        qsec 
-#>       29.04        0.00        0.00        0.00        0.00 
+#>       29.03        0.00        0.00        0.00        0.00 
 #> 
 #> Lagrange multipliers:
-#> [1] -260.167   -2.365    1.324  -59.781   25.175
+#> [1] -260.174   -2.365    1.324  -59.783   25.176
 #> 
 #> Maximum EL estimates:
 #> (Intercept)        disp          hp          wt        qsec 
@@ -160,12 +160,12 @@ summary(fit_lm)
 #> Constrained EL: converged 
 #> 
 #> Coefficients:
-#>              Estimate   Chisq Pr(>Chisq)    
-#> (Intercept) 27.329638 443.208    < 2e-16 ***
-#> disp         0.002666   0.365    0.54575    
-#> hp          -0.018666  10.730    0.00105 ** 
-#> wt          -4.609123 439.232    < 2e-16 ***
-#> qsec         0.544160 440.583    < 2e-16 ***
+#>              Estimate  Chisq Pr(>Chisq)    
+#> (Intercept) 27.329638  9.263   0.002339 ** 
+#> disp         0.002666  0.131   0.717412    
+#> hp          -0.018666  3.091   0.078739 .  
+#> wt          -4.609123 15.023   0.000106 ***
+#> qsec         0.544160  2.710   0.099703 .  
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 cr <- confreg(fit_lm, parm = c("disp", "hp"), npoints = 200)
@@ -243,13 +243,13 @@ summary(fit_glm)
 #> 
 #> Parameter values under the null hypothesis:
 #> (Intercept)   log(mass)       fruit     foliage       varGZ    trtSpray 
-#>     -0.1098      0.0000      0.0000      0.0000      0.0000      0.0000 
+#>       1.942       0.000       0.000       0.000       0.000       0.000 
 #>   trtFurrow     trtSeed         phi 
-#>      0.0000      0.0000      1.4623 
+#>       0.000       0.000       1.103 
 #> 
 #> Lagrange multipliers:
-#> [1]   1319.19    210.54    -12.99 -24069.07   -318.90   -189.14    -53.35
-#> [8]    262.32   -170.21
+#> [1] -3.530e+00  4.037e-01  1.211e-01 -3.212e+01 -2.685e-01  1.564e-01 -3.209e-01
+#> [8]  3.869e-03  3.636e-08
 #> 
 #> Maximum EL estimates:
 #> (Intercept)   log(mass)       fruit     foliage       varGZ    trtSpray 
@@ -257,20 +257,20 @@ summary(fit_glm)
 #>   trtFurrow     trtSeed 
 #>    -0.03634     0.34790 
 #> 
-#> logL: -2272 , logLR: -1429 
-#> Chisq: 2859, df: 7, Pr(>Chisq): < 2.2e-16
-#> Constrained EL: initialization failed 
+#> logL: -949.8 , logLR: -107.3 
+#> Chisq: 214.6, df: 7, Pr(>Chisq): < 2.2e-16
+#> Constrained EL: converged 
 #> 
 #> Coefficients:
-#>              Estimate   Chisq Pr(>Chisq)    
-#> (Intercept)  -0.10977   0.090    0.76436    
-#> log(mass)     0.24750 425.859    < 2e-16 ***
-#> fruit         0.04654   9.724    0.00182 ** 
-#> foliage     -19.40632  59.071   1.52e-14 ***
-#> varGZ        -0.25760  16.425   5.06e-05 ***
-#> trtSpray      0.06724   0.860    0.35381    
-#> trtFurrow    -0.03634   0.217    0.64135    
-#> trtSeed       0.34790  19.267   1.14e-05 ***
+#>              Estimate  Chisq Pr(>Chisq)    
+#> (Intercept)  -0.10977  0.066   0.797870    
+#> log(mass)     0.24750 24.920   5.97e-07 ***
+#> fruit         0.04654 10.570   0.001149 ** 
+#> foliage     -19.40632 35.415   2.66e-09 ***
+#> varGZ        -0.25760 14.282   0.000157 ***
+#> trtSpray      0.06724  0.658   0.417278    
+#> trtFurrow    -0.03634  0.164   0.685814    
+#> trtSeed       0.34790 15.327   9.04e-05 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -313,9 +313,9 @@ elmt(fit_glm, lhs = contrast2)
 #> 
 #> Hypotheses:
 #>               Estimate  Chisq Df
-#> trtSpray = 0   0.06724  0.860  1
-#> trtFurrow = 0 -0.03634  0.217  1
-#> trtSeed = 0    0.34790 19.267  1
+#> trtSpray = 0   0.06724  0.658  1
+#> trtFurrow = 0 -0.03634  0.164  1
+#> trtSeed = 0    0.34790 15.327  1
 ```
 
 ------------------------------------------------------------------------

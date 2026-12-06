@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">melt</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.11.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -37,13 +37,14 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.11.5" id="melt-1115">melt 1.11.5<a class="anchor" aria-label="anchor" href="#melt-1115"></a></h2>
+<h2 class="pkg-version" data-toc-text="1.12.0" id="melt-1120">melt 1.12.0<a class="anchor" aria-label="anchor" href="#melt-1120"></a></h2>
 <div class="section level3">
-<h3 id="bug-fixes-1-11-5">BUG FIXES<a class="anchor" aria-label="anchor" href="#bug-fixes-1-11-5"></a></h3>
+<h3 id="bug-fixes-1-12-0">BUG FIXES<a class="anchor" aria-label="anchor" href="#bug-fixes-1-12-0"></a></h3>
 <ul><li><p>Compiler warnings about deprecated singular value decomposition options in ‘Eigen’ 5.0.x (RcppEigen 0.5.0.1 or later) are fixed. Earlier versions of ‘Eigen’ are still supported.</p></li>
+<li><p>Constrained empirical likelihood optimization, used by the significance tests of <code><a href="../reference/el_lm.html">el_lm()</a></code> and <code><a href="../reference/el_glm.html">el_glm()</a></code>, <code><a href="../reference/elt.html">elt()</a></code> with <code>lhs</code>, <code><a href="../reference/elmt.html">elmt()</a></code>, <code><a href="../reference/confint.html">confint()</a></code>, and <code><a href="../reference/confreg.html">confreg()</a></code>, could stop far from the minimum, which made test statistics too large and confidence intervals too narrow. It now uses projected Gauss-Newton steps with a line search, so these results change for many models.</p></li>
 <li><p>Constrained optimization for <code><a href="../reference/el_glm.html">el_glm()</a></code> fits with the <code>quasipoisson</code> family used incorrect gradients for all links (and an incorrect mean for the <code>"sqrt"</code> link). Significance tests, <code><a href="../reference/elt.html">elt()</a></code> with <code>lhs</code>, <code><a href="../reference/confint.html">confint()</a></code>, <code><a href="../reference/confreg.html">confreg()</a></code>, and <code><a href="../reference/elmt.html">elmt()</a></code> now give different results for these models; the tests for the coefficients agree with the <code>poisson</code> family.</p></li>
 <li><p>Bootstrap calibration in <code><a href="../reference/elt.html">elt()</a></code> now resamples the weights together with the observations for weighted fits, and uses the correct null transformation for the <code>"sqrt"</code> link of <code>poisson</code> and <code>quasipoisson</code> families. Bootstrap critical values change for these models.</p></li>
-<li><p><code><a href="../reference/elt.html">elt()</a></code> with <code>lhs = NULL</code> on a <code>quasipoisson</code> fit no longer includes the dispersion parameter in <code>rhs</code>.</p></li>
+<li><p><code><a href="../reference/elt.html">elt()</a></code> with <code>lhs = NULL</code> on a <code>quasipoisson</code> fit no longer includes the dispersion parameter in <code>rhs</code>. With chi-square calibration, it now profiles out the dispersion parameter and uses the number of coefficients as the degrees of freedom, as <code>lhs = diag(p)</code> does. Before, the dispersion was fixed at its estimate, which inflated the statistic.</p></li>
 <li><p>Constrained optimization no longer returns <code>NaN</code> or the initial value when a step produces a <code>NaN</code> objective; it stops at the last valid iterate.</p></li>
 <li><p><code><a href="../reference/confint.html">confint()</a></code> and <code><a href="../reference/confreg.html">confreg()</a></code> no longer loop indefinitely when <code>tol</code> is at the floating-point resolution of the interval endpoints.</p></li>
 <li><p>Convergence flags of the significance tests are no longer subject to a data race when <code>nthreads</code> is greater than one.</p></li>
@@ -66,10 +67,11 @@
 <li><p>Weighted <code><a href="../reference/el_lm.html">el_lm()</a></code> no longer forms a dense n-by-n weight matrix.</p></li>
 </ul></div>
 <div class="section level3">
-<h3 id="minor-improvements-1-11-5">MINOR IMPROVEMENTS<a class="anchor" aria-label="anchor" href="#minor-improvements-1-11-5"></a></h3>
+<h3 id="minor-improvements-1-12-0">MINOR IMPROVEMENTS<a class="anchor" aria-label="anchor" href="#minor-improvements-1-12-0"></a></h3>
 <ul><li><p>‘dqrng’ (&gt;= 0.4.0) is required for the Xoshiro256++ generator, and ‘ggplot2’ (&gt;= 3.4.0) is required for the vignette.</p></li>
 <li><p>Documentation has been corrected where it contradicted the code, including the description of <code>seed</code> and <code>nthreads</code> in <code><a href="../reference/el_control.html">el_control()</a></code>.</p></li>
 <li><p>Tests, examples, and vignettes use at most two threads.</p></li>
+<li><p><code>step</code> in <code><a href="../reference/el_control.html">el_control()</a></code> sets the step size of the projected gradient step, which the constrained optimization uses only when the Gauss-Newton step is not available.</p></li>
 </ul></div>
 </div>
     <div class="section level2">

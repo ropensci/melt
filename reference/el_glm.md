@@ -186,7 +186,7 @@ summary(fit)
 #> 
 #> Parameter values under the null hypothesis:
 #> (Intercept)      breaks    tensionM    tensionH 
-#>   6.337e-08   0.000e+00   0.000e+00   0.000e+00 
+#>   4.199e-13   0.000e+00   0.000e+00   0.000e+00 
 #> 
 #> Lagrange multipliers:
 #> [1]  1.81250 -0.05261 -0.41072 -0.71437
@@ -201,10 +201,10 @@ summary(fit)
 #> 
 #> Coefficients:
 #>             Estimate Chisq Pr(>Chisq)  
-#> (Intercept)  1.67965 6.226     0.0126 *
-#> breaks      -0.04677 3.941     0.0471 *
-#> tensionM    -0.44662 0.568     0.4511  
-#> tensionH    -0.67062 1.628     0.2020  
+#> (Intercept)  1.67965 2.896     0.0888 .
+#> breaks      -0.04677 3.940     0.0472 *
+#> tensionM    -0.44662 0.359     0.5491  
+#> tensionH    -0.67062 0.809     0.3686  
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 

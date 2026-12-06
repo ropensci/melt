@@ -46,9 +46,10 @@ el_control(
 
 - step:
 
-  A single numeric for the step size for projected gradient descent
-  method. Defaults to `NULL` and sets the step size to the reciprocal of
-  the sample size.
+  A single numeric for the step size of the projected gradient step,
+  which the constrained minimization uses when the Gauss-Newton step is
+  not available. Defaults to `NULL` and sets the step size to the
+  reciprocal of the sample size.
 
 - th:
 

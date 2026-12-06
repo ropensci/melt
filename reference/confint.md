@@ -81,7 +81,7 @@ Annals of Statistics*, **18**(1), 90–120.
 data("mtcars")
 fit <- el_lm(mpg ~ ., data = mtcars)
 confint(fit, parm = c(2, 3))
-#>             lower     upper
-#> cyl  -0.426725127 0.3802687
-#> disp  0.006409155 0.0218920
+#>           lower      upper
+#> cyl  -1.6785761 1.67419732
+#> disp -0.0111661 0.04129879
 ```

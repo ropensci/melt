@@ -22,13 +22,21 @@ step as described in
 depending on the form of \\g(X_i, \theta)\\ and the constraint, the
 optimization problem can be nonconvex and have multiple local minima.
 For this reason, the package melt only considers linear hypotheses and
-performs local minimization of \\l(\theta)\\ using projected gradient
-descent method. With the orthogonal projection matrix \\P\\ and a step
-size \\\gamma\\, the algorithm updates \\\theta\\ as \$\$\theta^{(k +
-1)} \leftarrow \theta^{(k)} - \gamma P \nabla l(\theta^{(k)}),\$\$ where
-\\\nabla l(\theta^{(k)})\\ denotes the gradient of \\l\\ at
-\\\theta^{(k)}\\. The first order optimality condition is \\P \nabla
-l(\theta) = 0\\, which is used as the stopping criterion.
+performs local minimization of \\l(\theta)\\ with projected Gauss-Newton
+steps. With a matrix \\Z\\ whose columns form an orthonormal basis of
+the null space of the constraint, the algorithm updates \\\theta\\ as
+\$\$\theta^{(k + 1)} \leftarrow \theta^{(k)} + \alpha_k \Delta^{(k)},
+\quad \Delta^{(k)} = -Z \left(Z^\top H_k Z\right)^{-1} Z^\top \nabla
+l(\theta^{(k)}),\$\$ where \\\nabla l(\theta^{(k)})\\ denotes the
+gradient of \\l\\ at \\\theta^{(k)}\\, \\H_k\\ is a Gauss-Newton
+approximation of the Hessian corrected by quasi-Newton updates, and the
+step size \\\alpha_k\\ is chosen by a backtracking line search. The
+constraint is imposed gradually along a path from the maximum empirical
+likelihood estimate, and parameter values outside the domain of the
+model are not accepted. When the Gauss-Newton step is not available, the
+projected gradient step \\-\gamma P \nabla l(\theta^{(k)})\\ with the
+orthogonal projection matrix \\P\\ and a step size \\\gamma\\ is used
+instead.
 
 ## Slots
 

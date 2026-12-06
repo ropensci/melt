@@ -43,20 +43,20 @@ fit <- el_lm(mpg ~ ., data = mtcars)
 sigTests(fit)
 #> $statistic
 #> (Intercept)         cyl        disp          hp        drat          wt 
-#> 442.0394887   0.2334334 409.8798759 420.7490737 405.1301030 439.0974196 
+#>  0.47563176  0.01796158  1.10951121  2.06457218  0.49388677  5.03426306 
 #>        qsec          vs          am        gear        carb 
-#> 442.4803698   0.4249416  26.6281283 401.7291427   0.5095781 
+#>  3.04299727  0.07817447  2.48862618  0.38172765  0.09864189 
 #> 
 #> $iterations
 #> (Intercept)         cyl        disp          hp        drat          wt 
-#>           0          36           0           0           0           0 
+#>           4           2           5           7           5           7 
 #>        qsec          vs          am        gear        carb 
-#>           0          36         200           0         115 
+#>           8           3           5           4           3 
 #> 
 #> $convergence
 #> (Intercept)         cyl        disp          hp        drat          wt 
-#>       FALSE        TRUE       FALSE       FALSE       FALSE       FALSE 
+#>        TRUE        TRUE        TRUE        TRUE        TRUE        TRUE 
 #>        qsec          vs          am        gear        carb 
-#>       FALSE        TRUE       FALSE       FALSE        TRUE 
+#>        TRUE        TRUE        TRUE        TRUE        TRUE 
 #> 
 ```

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">melt</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.11.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,9 @@ optimization with respect to \(\lambda\).</p></dd>
 <dt><code>tol</code></dt>
 <dd><p>A single numeric for the convergence tolerance denoted by
 \(\epsilon\). The iteration stops when
-$$\|P \nabla l(\theta^{(k)})\| &lt; \epsilon.$$</p></dd>
+$$-\nabla l(\theta^{(k)})^\top \Delta^{(k)} &lt; \epsilon,$$
+where \(\Delta^{(k)}\) is the search direction described in
+<a href="CEL-class.html">CEL</a>.</p></dd>
 
 
 <dt><code>tol_l</code></dt>
@@ -70,8 +72,8 @@ $$\|\lambda^{(k)} - \lambda^{(k - 1)}\| &lt;
 
 
 <dt><code>step</code></dt>
-<dd><p>A single numeric for the step size \(\gamma\) for the projected
-gradient descent method.</p></dd>
+<dd><p>A single numeric for the step size \(\gamma\) of the projected
+gradient step, which is used when the Gauss-Newton step is not available.</p></dd>
 
 
 <dt><code>th</code></dt>

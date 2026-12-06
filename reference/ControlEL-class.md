@@ -17,8 +17,10 @@ S4 class for computational details of empirical likelihood.
 - `tol`:
 
   A single numeric for the convergence tolerance denoted by
-  \\\epsilon\\. The iteration stops when \$\$\\P \nabla
-  l(\theta^{(k)})\\ \< \epsilon.\$\$
+  \\\epsilon\\. The iteration stops when \$\$-\nabla
+  l(\theta^{(k)})^\top \Delta^{(k)} \< \epsilon,\$\$ where
+  \\\Delta^{(k)}\\ is the search direction described in
+  [CEL](https://docs.ropensci.org/melt/reference/CEL-class.md).
 
 - `tol_l`:
 
@@ -28,8 +30,9 @@ S4 class for computational details of empirical likelihood.
 
 - `step`:
 
-  A single numeric for the step size \\\gamma\\ for the projected
-  gradient descent method.
+  A single numeric for the step size \\\gamma\\ of the projected
+  gradient step, which is used when the Gauss-Newton step is not
+  available.
 
 - `th`:
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">melt</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.11.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -85,9 +85,10 @@ evaluation. Defaults to <code>1e-06</code>.</p></dd>
 
 
 <dt id="arg-step">step<a class="anchor" aria-label="anchor" href="#arg-step"></a></dt>
-<dd><p>A single numeric for the step size for projected gradient descent
-method. Defaults to <code>NULL</code> and sets the step size to the reciprocal of the
-sample size.</p></dd>
+<dd><p>A single numeric for the step size of the projected gradient step,
+which the constrained minimization uses when the Gauss-Newton step is not
+available. Defaults to <code>NULL</code> and sets the step size to the reciprocal of
+the sample size.</p></dd>
 
 
 <dt id="arg-th">th<a class="anchor" aria-label="anchor" href="#arg-th"></a></dt>

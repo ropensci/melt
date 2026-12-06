@@ -24,7 +24,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">melt</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.11.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.12.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -110,11 +110,11 @@ we set a large threshold value using <code><a href="../reference/el_control.html
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;  expr        min          lq        mean      median        uq       max neval</span></span>
-<span><span class="co">#&gt;  n1e2    285.243    329.2845    386.8797    376.3035    447.32    538.16   100</span></span>
-<span><span class="co">#&gt;  n1e3    756.345    901.9115   2085.7889    969.8510   1071.17 108326.56   100</span></span>
-<span><span class="co">#&gt;  n1e4   6925.937   8096.2730   9589.3364   9736.7770  10316.46  13925.72   100</span></span>
-<span><span class="co">#&gt;  n1e5 153604.005 217765.0585 257296.5825 249949.6835 316644.26 420130.28   100</span></span>
+<span><span class="co">#&gt;  expr        min         lq        mean      median         uq        max neval</span></span>
+<span><span class="co">#&gt;  n1e2    441.544    470.869    511.4978    486.8395    562.881    747.766   100</span></span>
+<span><span class="co">#&gt;  n1e3   1032.257   1181.165   2286.5753   1250.6105   1346.669  99617.094   100</span></span>
+<span><span class="co">#&gt;  n1e4   8656.551  10169.617  11634.5072  11754.9665  12472.015  16778.696   100</span></span>
+<span><span class="co">#&gt;  n1e5 149498.141 257913.786 303933.2575 303213.0040 378513.800 536194.457   100</span></span>
 <span><span class="co">#&gt;  cld</span></span>
 <span><span class="co">#&gt;   a </span></span>
 <span><span class="co">#&gt;   a </span></span>
@@ -153,16 +153,16 @@ sizes.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result2</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;  expr        min          lq        mean     median          uq        max</span></span>
-<span><span class="co">#&gt;    p5    466.940    560.4555    602.0616    595.373    653.4795    735.097</span></span>
-<span><span class="co">#&gt;   p25   1614.051   1740.9620   1847.4579   1813.512   1866.9795   5841.944</span></span>
-<span><span class="co">#&gt;  p100  10491.158  11568.5000  13275.7413  12721.203  14335.9270  22735.079</span></span>
-<span><span class="co">#&gt;  p400 103189.701 116158.6790 130127.9621 121653.101 138519.2580 324536.643</span></span>
-<span><span class="co">#&gt;  neval cld</span></span>
-<span><span class="co">#&gt;    100 a  </span></span>
-<span><span class="co">#&gt;    100 a  </span></span>
-<span><span class="co">#&gt;    100  b </span></span>
-<span><span class="co">#&gt;    100   c</span></span>
+<span><span class="co">#&gt;  expr        min          lq       mean      median         uq        max neval</span></span>
+<span><span class="co">#&gt;    p5    682.635    715.4105    758.191    736.1545    789.554   1208.676   100</span></span>
+<span><span class="co">#&gt;   p25   2181.072   2230.0885   2350.464   2292.8760   2355.147   8102.738   100</span></span>
+<span><span class="co">#&gt;  p100  13409.405  14872.8375  16780.674  16315.6965  17955.137  27582.817   100</span></span>
+<span><span class="co">#&gt;  p400 116562.892 131012.8490 147683.596 138365.1705 157191.574 331583.632   100</span></span>
+<span><span class="co">#&gt;  cld</span></span>
+<span><span class="co">#&gt;  a  </span></span>
+<span><span class="co">#&gt;  a  </span></span>
+<span><span class="co">#&gt;   b </span></span>
+<span><span class="co">#&gt;    c</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">result2</span><span class="op">)</span></span></code></pre></div>
 <p><img src="performance_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="100%" style="display: block; margin: auto;"></p>
 <p>On average, evaluating empirical likelihood with a 100000×10 or

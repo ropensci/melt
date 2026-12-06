@@ -1,12 +1,26 @@
 # Changelog
 
-## melt 1.11.5
+## melt 1.12.0
 
 ### BUG FIXES
 
 - Compiler warnings about deprecated singular value decomposition
   options in ‘Eigen’ 5.0.x (RcppEigen 0.5.0.1 or later) are fixed.
   Earlier versions of ‘Eigen’ are still supported.
+
+- Constrained empirical likelihood optimization, used by the
+  significance tests of
+  [`el_lm()`](https://docs.ropensci.org/melt/reference/el_lm.md) and
+  [`el_glm()`](https://docs.ropensci.org/melt/reference/el_glm.md),
+  [`elt()`](https://docs.ropensci.org/melt/reference/elt.md) with `lhs`,
+  [`elmt()`](https://docs.ropensci.org/melt/reference/elmt.md),
+  [`confint()`](https://docs.ropensci.org/melt/reference/confint.md),
+  and
+  [`confreg()`](https://docs.ropensci.org/melt/reference/confreg.md),
+  could stop far from the minimum, which made test statistics too large
+  and confidence intervals too narrow. It now uses projected
+  Gauss-Newton steps with a line search, so these results change for
+  many models.
 
 - Constrained optimization for
   [`el_glm()`](https://docs.ropensci.org/melt/reference/el_glm.md) fits
@@ -28,7 +42,10 @@
 
 - [`elt()`](https://docs.ropensci.org/melt/reference/elt.md) with
   `lhs = NULL` on a `quasipoisson` fit no longer includes the dispersion
-  parameter in `rhs`.
+  parameter in `rhs`. With chi-square calibration, it now profiles out
+  the dispersion parameter and uses the number of coefficients as the
+  degrees of freedom, as `lhs = diag(p)` does. Before, the dispersion
+  was fixed at its estimate, which inflated the statistic.
 
 - Constrained optimization no longer returns `NaN` or the initial value
   when a step produces a `NaN` objective; it stops at the last valid
@@ -127,6 +144,12 @@
   [`el_control()`](https://docs.ropensci.org/melt/reference/el_control.md).
 
 - Tests, examples, and vignettes use at most two threads.
+
+- `step` in
+  [`el_control()`](https://docs.ropensci.org/melt/reference/el_control.md)
+  sets the step size of the projected gradient step, which the
+  constrained optimization uses only when the Gauss-Newton step is not
+  available.
 
 ## melt 1.11.4
 

@@ -149,7 +149,7 @@ elmt(fit3, rhs = rhs3, lhs = lhs3)
 #> 
 #> Hypotheses:
 #>   Chisq Df
-#> 1 0.037  1
+#> 1 0.012  1
 #> 2 2.790  2
 #> 
 ```

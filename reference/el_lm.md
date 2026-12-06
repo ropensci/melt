@@ -135,7 +135,7 @@ summary(fit)
 #>       6.016       0.000       0.000       0.000 
 #> 
 #> Lagrange multipliers:
-#> [1] -0.03994 -0.29622  0.59777 -0.15872
+#> [1] -0.03994 -0.29623  0.59777 -0.15873
 #> 
 #> Maximum EL estimates:
 #> (Intercept)    trtSpray   trtFurrow     trtSeed 
@@ -148,9 +148,9 @@ summary(fit)
 #> Coefficients:
 #>             Estimate   Chisq Pr(>Chisq)    
 #> (Intercept)   5.6667 413.766    < 2e-16 ***
-#> trtSpray     -0.7167   1.978      0.160    
-#> trtFurrow     2.7798  19.259   1.14e-05 ***
-#> trtSeed      -0.3452   0.416      0.519    
+#> trtSpray     -0.7167   1.977      0.160    
+#> trtFurrow     2.7798  19.249   1.15e-05 ***
+#> trtSeed      -0.3452   0.415      0.519    
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 #> 
@@ -174,7 +174,7 @@ summary(wfit)
 #>       6.358       0.000       0.000       0.000 
 #> 
 #> Lagrange multipliers:
-#> [1] -0.06482 -0.21994  0.51894 -0.19381
+#> [1] -0.06482 -0.21994  0.51893 -0.19382
 #> 
 #> Maximum EL estimates:
 #> (Intercept)    trtSpray   trtFurrow     trtSeed 
@@ -188,7 +188,7 @@ summary(wfit)
 #>             Estimate   Chisq Pr(>Chisq)    
 #> (Intercept)  5.71940 415.486    < 2e-16 ***
 #> trtSpray    -0.10153   0.028      0.867    
-#> trtFurrow    2.94806  19.830   8.46e-06 ***
+#> trtFurrow    2.94806  19.815   8.53e-06 ***
 #> trtSeed     -0.07815   0.020      0.887    
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
@@ -216,7 +216,7 @@ summary(fit2)
 #>       6.043       0.000       0.000       0.000       0.000 
 #> 
 #> Lagrange multipliers:
-#> [1] -0.017410 -0.301618  0.595467 -0.153307 -0.008558
+#> [1] -0.017412 -0.301621  0.595463 -0.153311 -0.008558
 #> 
 #> Maximum EL estimates:
 #> (Intercept)    trtSpray   trtFurrow     trtSeed         scb 
@@ -229,9 +229,9 @@ summary(fit2)
 #> Coefficients:
 #>             Estimate   Chisq Pr(>Chisq)    
 #> (Intercept)  5.62981 405.317    < 2e-16 ***
-#> trtSpray    -0.74024   2.160      0.142    
-#> trtFurrow    2.82886  23.410   1.31e-06 ***
-#> trtSeed     -0.24460   0.235      0.628    
+#> trtSpray    -0.74024   2.020      0.155    
+#> trtFurrow    2.82886  19.689   9.11e-06 ***
+#> trtSeed     -0.24460   0.205      0.650    
 #> scb          0.01551   0.141      0.707    
 #> ---
 #> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
