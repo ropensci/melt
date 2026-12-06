@@ -184,8 +184,7 @@ CEL::CEL(const std::string method,
 {
   /// initialization ///
   // parameter (constraint imposed)
-  par = proj(lhs, par0) +
-        lhs.bdcSvd(Eigen::ComputeThinU | Eigen::ComputeThinV).solve(rhs);
+  par = proj(lhs, par0) + svd_solve(lhs, rhs);
   // estimating function
   Eigen::MatrixXd g = g_fn(x, par);
   // lambda
@@ -235,8 +234,7 @@ CEL::CEL(const std::string method,
     else if (std::isnan(nllr))
     {
       // return initial values
-      par = proj(lhs, par0) +
-            lhs.bdcSvd(Eigen::ComputeThinU | Eigen::ComputeThinV).solve(rhs);
+      par = proj(lhs, par0) + svd_solve(lhs, rhs);
       Eigen::MatrixXd g = g_fn(x, par);
       l = EL(g, maxit_l, tol_l, th, wt).l;
       nllr = PseudoLog::sum(Eigen::VectorXd::Ones(n) + g * l, wt);

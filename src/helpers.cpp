@@ -35,6 +35,18 @@ Eigen::VectorXd proj(const Eigen::Ref<const Eigen::MatrixXd> &l,
   return x - l.transpose() * ((l * l.transpose()).householderQr().solve(l * x));
 }
 
+// Minimum-norm least-squares solution of a * x = b by BDCSVD (thin U and V).
+// Eigen >= 3.4.90 (including 5.x) takes the computation options as a template
+// parameter and deprecates the runtime argument used by Eigen <= 3.4.
+Eigen::VectorXd svd_solve(const Eigen::Ref<const Eigen::MatrixXd> &a,
+                          const Eigen::Ref<const Eigen::VectorXd> &b) {
+#if EIGEN_VERSION_AT_LEAST(3, 4, 90)
+  return a.bdcSvd<Eigen::ComputeThinU | Eigen::ComputeThinV>().solve(b);
+#else
+  return a.bdcSvd(Eigen::ComputeThinU | Eigen::ComputeThinV).solve(b);
+#endif
+}
+
 Eigen::ArrayXd log_linkinv(const Eigen::Ref<const Eigen::VectorXd> &x) {
   return exp(x.array());
 }

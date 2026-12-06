@@ -11,6 +11,9 @@ set_g_fn(const std::string method);
 Eigen::VectorXd proj(const Eigen::Ref<const Eigen::MatrixXd> &l,
                      const Eigen::Ref<const Eigen::VectorXd> &x);
 
+Eigen::VectorXd svd_solve(const Eigen::Ref<const Eigen::MatrixXd> &a,
+                          const Eigen::Ref<const Eigen::VectorXd> &b);
+
 Eigen::VectorXd mele_mean(const Eigen::Ref<const Eigen::MatrixXd> &x,
                           const Eigen::Ref<const Eigen::ArrayXd> &w);
 Eigen::VectorXd mele_sd(const Eigen::Ref<const Eigen::MatrixXd> &x,
