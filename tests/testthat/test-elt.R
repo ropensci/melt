@@ -97,9 +97,9 @@ test_that("Vector `lhs`.", {
   expect_output(print(out))
   fit2 <- el_mean(faithful, par = c(4, 70), weights = faithful$waiting)
   out2 <- elt(fit2, lhs = c(17, -1), rhs = -3)
-  expect_s4_class(out, "ELT")
-  expect_output(show(out))
-  expect_output(print(out))
+  expect_s4_class(out2, "ELT")
+  expect_output(show(out2))
+  expect_output(print(out2))
   out3 <- summary(out2)
   expect_output(show(out3))
   expect_output(print(out3))
@@ -131,8 +131,14 @@ test_that("`SD` class.", {
   expect_error(elt(fit, rhs = "error"))
   expect_error(elt(fit, rhs = c(1, 2)))
   expect_error(elt(fit, rhs = -1))
-  expect_error(elt(fit, rhs = rhs, lhs = lhs, calibrate = "boot"))
-  expect_error(elt(fit, rhs = rhs, lhs = lhs, calibrate = "f"))
+  expect_error(
+    elt(fit, rhs = 1, lhs = 1, calibrate = "boot"),
+    "Bootstrap calibration is applicable only"
+  )
+  expect_error(
+    elt(fit, rhs = 1, lhs = 1, calibrate = "f"),
+    "F calibration is applicable only"
+  )
   expect_error(elt(fit, rhs = -1, lhs = 1, calibrate = "ael"))
   expect_error(elt(fit, rhs = -1, lhs = 1, calibrate = "f"))
   out <- elt(fit, rhs = 1)

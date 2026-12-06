@@ -2,7 +2,7 @@
 
 The R package **melt** is in a stable state of development, with some degree of subsequent development planned by the authors. 
 We welcome your contributions to the package. 
-Please submit questions, bug reports, and requests in the [issues](https://github.com/markean/melt/issues).
+Please submit questions, bug reports, and requests in the [issues](https://github.com/ropensci/melt/issues).
 If you’ve found a bug, please file an issue that illustrates the bug with a minimal [reprex](https://www.tidyverse.org/help/#reprex).
 If you want to make a bigger change, it's a good idea to first file an issue and then fork the repository if needed.
 
@@ -41,5 +41,5 @@ for documentation.
 Contributions with test cases included are easier to accept.  
 
 ## Code of Conduct
-Please note that the melt project is released with a [Contributor Code of Conduct](CODE_OF_CONDUCT.md). 
+Please note that the melt project is released with a [Contributor Code of Conduct](https://ropensci.org/code-of-conduct/). 
 By contributing to this project you agree to abide by its terms.

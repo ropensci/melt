@@ -7,7 +7,7 @@
   "relatedLink": ["https://docs.ropensci.org/melt/", "https://CRAN.R-project.org/package=melt"],
   "codeRepository": "https://github.com/ropensci/melt",
   "issueTracker": "https://github.com/ropensci/melt/issues",
-  "license": "https://spdx.org/licenses/GPL-2.0",
+  "license": "https://spdx.org/licenses/GPL-2.0-or-later",
   "version": "1.11.5",
   "programmingLanguage": {
     "@type": "ComputerLanguage",
@@ -30,16 +30,6 @@
     }
   ],
   "contributor": [
-    {
-      "@type": "Person",
-      "givenName": "Steven",
-      "familyName": "MacEachern"
-    },
-    {
-      "@type": "Person",
-      "givenName": "Mario",
-      "familyName": "Peruggia"
-    },
     {
       "@type": "Person",
       "givenName": "Steven",
@@ -280,7 +270,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "367660.597KB",
+  "fileSize": "743.903KB",
   "citation": [
     {
       "@type": "ScholarlyArticle",

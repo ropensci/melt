@@ -127,6 +127,8 @@ test_that("`el_glm()` (binomial - probit).", {
     matrix(c(1, 100, 0, 0), nrow = 1),
     matrix(c(0, 1, -1, 0), nrow = 1)
   )
+  expect_s4_class(elmt(fit, lhs = lhs), "ELMT")
+  expect_s4_class(elmt(wfit, lhs = lhs), "ELMT")
   expect_output(print(fit))
   expect_output(print(summary(fit)))
   expect_equal(sum(exp(fit@logp)), 1)

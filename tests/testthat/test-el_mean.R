@@ -88,7 +88,7 @@ test_that("Larger `tol_l` decreases iterations for convergence.", {
 
 test_that("Noise susceptibility tests.", {
   fit <- el_mean(precip, par = 60)
-  fit2 <- el_mean(precip, par = 60 + .Machine$double.eps)
+  fit2 <- el_mean(precip, par = 60 * (1 + 1e-12))
   expect_equal(getOptim(fit), getOptim(fit2))
 })
 
