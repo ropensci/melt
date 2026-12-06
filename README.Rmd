@@ -19,10 +19,10 @@ knitr::opts_chunk$set(
 <!-- badges: start -->
 [![Project Status: Active - The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![R-CMD-check](https://github.com/ropensci/melt/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ropensci/melt/actions/workflows/R-CMD-check.yaml)
-[![pkgcheck](https://github.com/ropensci/melt/workflows/pkgcheck/badge.svg)](https://github.com/ropensci/melt/actions?query=workflow%3Apkgcheck)
+[![pkgcheck](https://github.com/ropensci/melt/actions/workflows/pkgcheck.yaml/badge.svg)](https://github.com/ropensci/melt/actions/workflows/pkgcheck.yaml)
 [![Codecov test coverage](https://codecov.io/gh/ropensci/melt/branch/main/graph/badge.svg)](https://app.codecov.io/gh/ropensci/melt?branch=main)
 [![CRAN status](https://www.r-pkg.org/badges/version/melt)](https://CRAN.R-project.org/package=melt)
-[![runiverse](https://ropensci.r-universe.dev/badges/melt)](http://ropensci.r-universe.dev/ui/#package:melt)
+[![runiverse](https://ropensci.r-universe.dev/badges/melt)](https://ropensci.r-universe.dev/melt)
 [![ropensci review](https://badges.ropensci.org/550_status.svg)](https://github.com/ropensci/software-review/issues/550)
 
 <!-- badges: end -->
@@ -46,7 +46,7 @@ You can install the latest stable release of melt from CRAN.
 install.packages("melt")
 ```
 
-You can install the development version of melt from GitHub or [R-universe](http://ropensci.r-universe.dev/ui/#package:melt).
+You can install the development version of melt from GitHub or [R-universe](https://ropensci.r-universe.dev/melt).
 
 ```{r, eval = FALSE}
 # install.packages("pak")
@@ -86,7 +86,7 @@ elt(fit, rhs = 30, calibrate = "ael")
 
 
 ## Bootstrap calibration
-elt(fit, rhs = 30, calibrate = "boot")
+elt(fit, rhs = 30, calibrate = "boot", control = el_control(nthreads = 1))
 
 
 ## F calibration

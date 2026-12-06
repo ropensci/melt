@@ -9,12 +9,12 @@
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![R-CMD-check](https://github.com/ropensci/melt/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ropensci/melt/actions/workflows/R-CMD-check.yaml)
-[![pkgcheck](https://github.com/ropensci/melt/workflows/pkgcheck/badge.svg)](https://github.com/ropensci/melt/actions?query=workflow%3Apkgcheck)
+[![pkgcheck](https://github.com/ropensci/melt/actions/workflows/pkgcheck.yaml/badge.svg)](https://github.com/ropensci/melt/actions/workflows/pkgcheck.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/ropensci/melt/branch/main/graph/badge.svg)](https://app.codecov.io/gh/ropensci/melt?branch=main)
 [![CRAN
 status](https://www.r-pkg.org/badges/version/melt)](https://CRAN.R-project.org/package=melt)
-[![runiverse](https://ropensci.r-universe.dev/badges/melt)](http://ropensci.r-universe.dev/ui/#package:melt)
+[![runiverse](https://ropensci.r-universe.dev/badges/melt)](https://ropensci.r-universe.dev/melt)
 [![ropensci
 review](https://badges.ropensci.org/550_status.svg)](https://github.com/ropensci/software-review/issues/550)
 
@@ -48,7 +48,7 @@ install.packages("melt")
 ```
 
 You can install the development version of melt from GitHub or
-[R-universe](http://ropensci.r-universe.dev/ui/#package:melt).
+[R-universe](https://ropensci.r-universe.dev/melt).
 
 ``` r
 # install.packages("pak")
@@ -109,7 +109,7 @@ elt(fit, rhs = 30, calibrate = "ael")
 
 
 ## Bootstrap calibration
-elt(fit, rhs = 30, calibrate = "boot")
+elt(fit, rhs = 30, calibrate = "boot", control = el_control(nthreads = 1))
 #> 
 #>  Empirical Likelihood Test
 #> 
@@ -118,8 +118,8 @@ elt(fit, rhs = 30, calibrate = "boot")
 #> 
 #> Significance level: 0.05, Calibration: Bootstrap 
 #> 
-#> Statistic: 8.285, Critical value: 3.84
-#> p-value: 0.0041 
+#> Statistic: 8.285, Critical value: 4.061
+#> p-value: 0.0054 
 #> EL evaluation: converged
 
 
@@ -271,14 +271,14 @@ summary(fit_glm)
 #> 
 #> Coefficients:
 #>              Estimate   Chisq Pr(>Chisq)    
-#> (Intercept)  -0.10977   0.090      0.764    
+#> (Intercept)  -0.10977   0.090    0.76436    
 #> log(mass)     0.24750 425.859    < 2e-16 ***
-#> fruit         0.04654  29.024   7.15e-08 ***
-#> foliage     -19.40632  65.181   6.83e-16 ***
-#> varGZ        -0.25760  17.308   3.18e-05 ***
-#> trtSpray      0.06724   0.860      0.354    
-#> trtFurrow    -0.03634   0.217      0.641    
-#> trtSeed       0.34790  19.271   1.13e-05 ***
+#> fruit         0.04654   9.724    0.00182 ** 
+#> foliage     -19.40632  59.071   1.52e-14 ***
+#> varGZ        -0.25760  16.425   5.06e-05 ***
+#> trtSpray      0.06724   0.860    0.35381    
+#> trtFurrow    -0.03634   0.217    0.64135    
+#> trtSeed       0.34790  19.267   1.14e-05 ***
 #> ---
 #> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 #> 
@@ -323,7 +323,7 @@ elmt(fit_glm, lhs = contrast2)
 #>               Estimate  Chisq Df
 #> trtSpray = 0   0.06724  0.860  1
 #> trtFurrow = 0 -0.03634  0.217  1
-#> trtSeed = 0    0.34790 19.271  1
+#> trtSeed = 0    0.34790 19.267  1
 ```
 
 ------------------------------------------------------------------------

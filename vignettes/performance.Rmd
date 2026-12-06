@@ -17,8 +17,7 @@ knitr::opts_chunk$set(
 library(melt, warn.conflicts = FALSE)
 ```
 
-All the tests were done on an Arch Linux x86_64 machine with an Intel(R) 
-Core(TM) i7 CPU (1.90GHz).
+The timings below are computed when this vignette is built, so they depend on the machine that builds it.
 
 
 ## Empirical likelihood computation
@@ -52,13 +51,13 @@ result <- microbenchmark(
 
 Below are the results:
 
-```{r message=FALSE}
+```{r message=FALSE, warning=FALSE}
 result
 autoplot(result)
 ```
 
 
-## Increasing the number of parameters\
+## Increasing the number of parameters
 
 This time we fix the number of observations at \(n = 1000\), and evaluate 
 empirical likelihood at zero vectors of different sizes.
@@ -84,7 +83,7 @@ result2 <- microbenchmark(
 )
 ```
 
-```{r message=FALSE}
+```{r message=FALSE, warning=FALSE}
 result2
 autoplot(result2)
 ```

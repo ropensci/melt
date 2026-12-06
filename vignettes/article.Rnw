@@ -920,7 +920,7 @@ the user.
 Knowing the MELE makes it straightforward for the user to build a model with any
 valid \code{par} when the user is more interested in a subsequent application of
 \fct{elt} or \fct{elmt} to the fitted \class{EL} object.
-We can also specify an arbitrary \code{weight} in \fct{el\_mean} for weighted EL
+We can also specify arbitrary \code{weights} in \fct{el\_mean} for weighted EL
 evaluation.
 Then the MELE is the weighted average of the observations.
 The re-scaled weights returned by \fct{weights} add up to the total number of
@@ -933,7 +933,7 @@ By employing the pseudo logarithm function in Equation~\ref{eq:plog}, the
 evaluation algorithm continues until the iteration reaches \code{maxit_l} or the
 negative empirical log-likelihood ratio exceeds \code{th}.
 Setting a large \code{th} for the infeasible value, we observe that the
-algorithm hits the \code{maxit} with each element of \code{lambda} diverging
+algorithm hits the \code{maxit_l} with each element of \code{lambda} diverging
 quickly.
 %
 <<fit2>>=
@@ -1439,7 +1439,7 @@ summary(glht_glm)
 @
 %
 For the hypothesis \code{Seed} vs. \code{None}, the adjusted \({p}\)~values are
-\({0.00243}\) for \fct{elmt} and \({0.00563}\) for \fct{glht}. Both procedures
+\({0.00165}\) for \fct{elmt} and \({0.00574}\) for \fct{glht}. Both procedures
 reject this hypothesis at the overall level of \({0.05}\) and conclude that only
 the seed treatment is significantly different from the control. Since each
 hypothesis conforms to a linear combination of the parameters, \fct{confint} can
