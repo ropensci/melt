@@ -1,11 +1,10 @@
-pandoc: 3.1.11
-pkgdown: 2.0.9
+pandoc: 3.8.3
+pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   model: model.html
   performance: performance.html
-last_built: 2024-05-17T19:25Z
+last_built: 2026-12-06T06:31Z
 urls:
   reference: https://docs.ropensci.org/melt/reference
   article: https://docs.ropensci.org/melt/articles
-
