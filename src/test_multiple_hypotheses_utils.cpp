@@ -15,12 +15,12 @@ Eigen::RowVectorXd rmvn(const Eigen::Ref<const Eigen::MatrixXd> &sqrt) {
 }
 
 Eigen::MatrixXd w_mean(const Eigen::Ref<const Eigen::MatrixXd> &x,
-                       const Eigen::Ref<const Eigen::VectorXd> &par) {
+                       const Eigen::Ref<const Eigen::VectorXd> & /* par */) {
   return Eigen::MatrixXd::Identity(x.cols(), x.cols());
 }
 
 Eigen::MatrixXd w_lm(const Eigen::Ref<const Eigen::MatrixXd> &x,
-                     const Eigen::Ref<const Eigen::VectorXd> &par) {
+                     const Eigen::Ref<const Eigen::VectorXd> & /* par */) {
   const Eigen::MatrixXd xmat = x.rightCols(x.cols() - 2);
   return static_cast<double>(x.rows()) * (xmat.transpose() * xmat).inverse();
 }

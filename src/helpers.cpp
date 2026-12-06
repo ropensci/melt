@@ -103,7 +103,7 @@ Eigen::MatrixXd g_mean(const Eigen::Ref<const Eigen::MatrixXd> &x,
 Eigen::VectorXd gr_nloglr_mean(const Eigen::Ref<const Eigen::VectorXd> &l,
                                const Eigen::Ref<const Eigen::MatrixXd> &g,
                                const Eigen::Ref<const Eigen::MatrixXd> &x,
-                               const Eigen::Ref<const Eigen::VectorXd> &par,
+                               const Eigen::Ref<const Eigen::VectorXd> & /* par */,
                                const Eigen::Ref<const Eigen::ArrayXd> &w,
                                const bool weighted) {
   Eigen::ArrayXd c(x.rows());
@@ -146,7 +146,7 @@ Eigen::MatrixXd g_lm(const Eigen::Ref<const Eigen::MatrixXd> &x,
 Eigen::VectorXd gr_nloglr_lm(const Eigen::Ref<const Eigen::VectorXd> &l,
                              const Eigen::Ref<const Eigen::MatrixXd> &g,
                              const Eigen::Ref<const Eigen::MatrixXd> &x,
-                             const Eigen::Ref<const Eigen::VectorXd> &par,
+                             const Eigen::Ref<const Eigen::VectorXd> & /* par */,
                              const Eigen::Ref<const Eigen::ArrayXd> &w,
                              const bool weighted) {
   const Eigen::MatrixXd xmat = x.rightCols(x.cols() - 2);

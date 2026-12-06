@@ -8,9 +8,7 @@
 #include <string>
 #include <utility>
 
-/* EL class (evaluation)
- * Last updated: 07/07/22
- */
+/* EL class (evaluation) */
 EL::EL(const std::string method,
        const Eigen::Ref<const Eigen::VectorXd> &par0,
        const Eigen::Ref<const Eigen::MatrixXd> &x,
@@ -22,7 +20,7 @@ EL::EL(const std::string method,
       tol_l{tol_l},
       th{th},
       n{static_cast<int>(x.rows())},
-      g_fn{EL::set_g_fn(method)},
+      g_fn{::set_g_fn(method)},
       par{par0},
       l{Eigen::VectorXd::Zero(par0.size())},
       mele_fn{set_mele_fn(method)},
@@ -64,31 +62,6 @@ EL::set_mele_fn(const std::string method)
   return mele_map[method];
 }
 
-std::function<Eigen::MatrixXd(const Eigen::Ref<const Eigen::MatrixXd> &,
-                              const Eigen::Ref<const Eigen::VectorXd> &)>
-EL::set_g_fn(const std::string method)
-{
-  std::map<std::string, std::function<Eigen::MatrixXd(
-                            const Eigen::Ref<const Eigen::MatrixXd> &,
-                            const Eigen::Ref<const Eigen::VectorXd> &)>>
-      g_map{{{"mean", g_mean},
-             {"sd", g_sd},
-             {"lm", g_lm},
-             {"gaussian_identity", g_lm},
-             {"gaussian_log", g_gauss_log},
-             {"gaussian_inverse", g_gauss_inverse},
-             {"binomial_logit", g_bin_logit},
-             {"binomial_probit", g_bin_probit},
-             {"binomial_log", g_bin_log},
-             {"poisson_log", g_poi_log},
-             {"poisson_identity", g_poi_identity},
-             {"poisson_sqrt", g_poi_sqrt},
-             {"quasipoisson_log", g_qpoi_log},
-             {"quasipoisson_identity", g_qpoi_identity},
-             {"quasipoisson_sqrt", g_qpoi_sqrt}}};
-  return g_map[method];
-}
-
 void EL::set_el(const Eigen::Ref<const Eigen::MatrixXd> &g,
                 const Eigen::Ref<const Eigen::ArrayXd> &w)
 {
@@ -104,7 +77,7 @@ void EL::set_el(const Eigen::Ref<const Eigen::MatrixXd> &g,
         (pl.dplog / pl.sqrt_neg_d2plog).matrix());
     // update function value
     nllr = PseudoLog::sum(Eigen::VectorXd::Ones(n) + g * (l + step), w);
-    // step halving to ensure increase in function value
+    // single step halving if the function value decreased
     if (nllr < pl.plog_sum)
     {
       step /= 2;
@@ -161,9 +134,7 @@ double EL::loglik() const
 }
 
 
-/* CEL class (minimization)
- * Last updated: 08/23/22
- */
+/* CEL class (minimization) */
 CEL::CEL(const std::string method,
          const Eigen::Ref<const Eigen::VectorXd> &par0,
          const Eigen::Ref<const Eigen::MatrixXd> &x,
@@ -179,7 +150,7 @@ CEL::CEL(const std::string method,
     : gamma{step},
       n{static_cast<int>(x.rows())},
       weighted{wt.size() != 0},
-      g_fn{CEL::set_g_fn(method)},
+      g_fn{::set_g_fn(method)},
       gr_fn{CEL::set_gr_fn(method)}
 {
   /// initialization ///
@@ -191,8 +162,6 @@ CEL::CEL(const std::string method,
   l = EL(g, maxit_l, tol_l, th, wt).l;
   // function value (-logLR)
   nllr = PseudoLog::sum(Eigen::VectorXd::Ones(n) + g * l, wt);
-  // function norm
-  // const double norm0 = proj(lhs, gr_fn(l, g, x, par, wt, weighted)).norm();
 
   /// minimization (projected gradient descent) ///
   while (!conv && iter != maxit && nllr <= th)
@@ -245,31 +214,6 @@ CEL::CEL(const std::string method,
     }
     ++iter;
   }
-}
-
-std::function<Eigen::MatrixXd(const Eigen::Ref<const Eigen::MatrixXd> &,
-                              const Eigen::Ref<const Eigen::VectorXd> &)>
-CEL::set_g_fn(const std::string method)
-{
-  std::map<std::string, std::function<Eigen::MatrixXd(
-                            const Eigen::Ref<const Eigen::MatrixXd> &,
-                            const Eigen::Ref<const Eigen::VectorXd> &)>>
-      g_map{{{"mean", g_mean},
-             {"sd", g_sd},
-             {"lm", g_lm},
-             {"gaussian_identity", g_lm},
-             {"gaussian_log", g_gauss_log},
-             {"gaussian_inverse", g_gauss_inverse},
-             {"binomial_logit", g_bin_logit},
-             {"binomial_probit", g_bin_probit},
-             {"binomial_log", g_bin_log},
-             {"poisson_log", g_poi_log},
-             {"poisson_identity", g_poi_identity},
-             {"poisson_sqrt", g_poi_sqrt},
-             {"quasipoisson_log", g_qpoi_log},
-             {"quasipoisson_identity", g_qpoi_identity},
-             {"quasipoisson_sqrt", g_qpoi_sqrt}}};
-  return g_map[method];
 }
 
 std::function<Eigen::MatrixXd(const Eigen::Ref<const Eigen::VectorXd> &,

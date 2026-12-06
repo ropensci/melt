@@ -52,9 +52,6 @@ public:
   std::function<Eigen::VectorXd(const Eigen::Ref<const Eigen::MatrixXd> &,
                                 const Eigen::Ref<const Eigen::ArrayXd> &)>
   set_mele_fn(const std::string method);
-  std::function<Eigen::MatrixXd(const Eigen::Ref<const Eigen::MatrixXd> &,
-                                const Eigen::Ref<const Eigen::VectorXd> &)>
-  set_g_fn(const std::string method);
 
   // methods
   // log probability
@@ -91,9 +88,6 @@ public:
       const double th,
       const Eigen::Ref<const Eigen::ArrayXd> &wt);
   // functions for constructors
-  std::function<Eigen::MatrixXd(const Eigen::Ref<const Eigen::MatrixXd> &,
-                                const Eigen::Ref<const Eigen::VectorXd> &)>
-  set_g_fn(const std::string method);
   std::function<Eigen::MatrixXd(const Eigen::Ref<const Eigen::VectorXd> &,
                                 const Eigen::Ref<const Eigen::MatrixXd> &,
                                 const Eigen::Ref<const Eigen::MatrixXd> &,
