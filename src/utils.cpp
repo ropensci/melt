@@ -29,7 +29,7 @@ double set_step(const int n, const Rcpp::Nullable<double> step) {
 }
 
 double compute_quantile(const Rcpp::NumericVector &x, const double prob) {
-  Rcpp::Environment stats("package:stats");
+  Rcpp::Environment stats = Rcpp::Environment::namespace_env("stats");
   Rcpp::Function quantile = stats["quantile"];
   return Rcpp::as<double>(quantile(x, Rcpp::Named("probs") = prob));
 }

@@ -49,6 +49,7 @@ el_sd <- function(x, mean, sd, weights = NULL, control = el_control()) {
       (isTRUE(is.numeric(sd) && length(sd) == 1L && is.finite(sd))),
     "`sd` must be a positive single numeric." = (sd >= .Machine$double.eps)
   )
+  storage.mode(sd) <- "double"
   n <- length(x)
   mm <- (x - mean)^2L
   if (length(nm) == n) {

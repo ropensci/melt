@@ -62,6 +62,7 @@ el_mean <- function(x,
     min.cols = 1L
   )
   assert_numeric(x, finite = TRUE)
+  storage.mode(x) <- "double"
   stopifnot(
     "`x` must must have larger number of rows than columns." =
       nrow(x) > ncol(x),
@@ -71,6 +72,7 @@ el_mean <- function(x,
     "`par` must be a finite numeric vector." =
       (isTRUE(is.numeric(par) && all(is.finite(par))))
   )
+  storage.mode(par) <- "double"
   n <- nrow(x)
   p <- ncol(x)
   if (length(par) != p) {

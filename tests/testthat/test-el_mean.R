@@ -104,3 +104,24 @@ test_that("`print()` method.", {
   expect_output(print(out2))
   expect_output(show(out2))
 })
+
+test_that("Integer data and parameters.", {
+  x <- airquality$Temp
+  fit <- el_mean(x, par = 78L)
+  fit2 <- el_mean(as.numeric(x), par = 78)
+  expect_identical(logLR(fit), logLR(fit2))
+  expect_identical(chisq(elt(fit, rhs = 77L)), chisq(elt(fit2, rhs = 77)))
+  expect_identical(
+    chisq(elt(fit, rhs = 77, lhs = 1L)),
+    chisq(elt(fit2, rhs = 77, lhs = 1))
+  )
+  expect_identical(
+    logLR(el_sd(x, mean = 78L, sd = 9L)),
+    logLR(el_sd(as.numeric(x), mean = 78, sd = 9))
+  )
+  g <- cbind(x - 78L, rev(x) - 78L)
+  expect_identical(
+    el_eval(g)$loglr,
+    el_eval(g + 0)$loglr
+  )
+})

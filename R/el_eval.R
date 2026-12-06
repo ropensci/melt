@@ -66,6 +66,9 @@
 el_eval <- function(g, weights = NULL, control = el_control()) {
   assert_class(control, "ControlEL")
   mm <- as.matrix(g, rownames.force = TRUE)
+  if (is.integer(mm)) {
+    storage.mode(mm) <- "double"
+  }
   nm <- rownames(mm)
   n <- nrow(mm)
   p <- ncol(mm)

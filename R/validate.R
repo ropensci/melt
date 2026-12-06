@@ -126,7 +126,7 @@ validate_hypothesis <- function(rhs, lhs, p, pnames) {
   if (is.null(rhs) && is.null(lhs)) {
     stop("either `rhs` or `lhs` must be provided.")
   } else if (is.null(lhs)) {
-    lhs <- diag(1L, nrow = p, ncol = p)
+    lhs <- diag(1, nrow = p, ncol = p)
     rhs <- validate_rhs(rhs, p)
   } else if (is.null(rhs)) {
     lhs <- validate_lhs(lhs, p, pnames)
@@ -220,6 +220,7 @@ validate_lhs.matrix <- function(lhs, p, pnames) {
     ncols = p
   )
   assert_numeric(lhs, finite = TRUE)
+  storage.mode(lhs) <- "double"
   stopifnot(
     "`lhs` must have full row rank." =
       isTRUE(nrow(lhs) <= p && get_rank(lhs) == nrow(lhs))
@@ -241,6 +242,7 @@ validate_lhs.numeric <- function(lhs, p, pnames) {
     finite = TRUE, any.missing = FALSE, all.missing = FALSE, len = p,
     typed.missing = TRUE
   )
+  storage.mode(lhs) <- "double"
   stopifnot(
     "`lhs` must have full row rank." = get_rank(lhs) == 1L
   )
@@ -301,6 +303,7 @@ validate_lhses.matrix <- function(lhs, p, pnames) {
     ncols = p
   )
   assert_numeric(lhs, finite = TRUE)
+  storage.mode(lhs) <- "double"
   m <- nrow(lhs)
   stopifnot(
     "Every row of `lhs` must be a nonzero vector." =
@@ -355,6 +358,7 @@ validate_rhs.matrix <- function(rhs, p) {
     ncols = 1L
   )
   assert_numeric(rhs, finite = TRUE)
+  storage.mode(rhs) <- "double"
   attr(rhs, "dim") <- NULL
   message("`rhs` is converted to a vector.")
   rhs
@@ -373,6 +377,8 @@ validate_rhs.numeric <- function(rhs, p) {
     finite = TRUE, any.missing = FALSE, all.missing = FALSE, len = p,
     typed.missing = TRUE
   )
+  storage.mode(rhs) <- "double"
+  rhs
 }
 
 #' Validate `rhs`
@@ -407,6 +413,7 @@ validate_rhses.list <- function(rhs, p) {
       }, FUN.VALUE = TRUE))
   )
   out <- do.call(c, rhs)
+  storage.mode(out) <- "double"
   attr(out, "q") <- c(0L, cumsum(vapply(rhs, FUN = length, FUN.VALUE = 1L)))
   attr(out, "m") <- m
   out
@@ -426,6 +433,7 @@ validate_rhses.matrix <- function(rhs, p) {
     ncols = 1L
   )
   assert_numeric(rhs, finite = TRUE)
+  storage.mode(rhs) <- "double"
   attr(rhs, "dim") <- NULL
   m <- length(rhs)
   attr(rhs, "q") <- c(0L, cumsum(rep(1L, m)))
@@ -446,6 +454,7 @@ validate_rhses.numeric <- function(rhs, p) {
     finite = TRUE, any.missing = FALSE, all.missing = FALSE,
     typed.missing = TRUE
   )
+  storage.mode(rhs) <- "double"
   m <- length(rhs)
   attr(rhs, "q") <- c(0L, cumsum(rep(1L, m)))
   attr(rhs, "m") <- m
@@ -469,6 +478,7 @@ validate_weights <- function(weights, n) {
     lower = 0, finite = TRUE, any.missing = FALSE, all.missing = FALSE, len = n,
     typed.missing = TRUE
   )
+  stopifnot("`weights` must be positive." = all(weights > 0))
   weights <- (n / sum(weights)) * weights
   weights
 }

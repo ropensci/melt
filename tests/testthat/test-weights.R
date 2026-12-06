@@ -7,6 +7,9 @@ test_that("Invalid `weights`.", {
   w[1] <- Inf
   expect_error(el_mean(x, par = 10, weights = w))
   expect_error(el_mean(x, par = 10, weights = rep("w", length(x))))
+  w[1] <- 0
+  expect_error(el_mean(x, par = 10, weights = w), "positive")
+  expect_error(el_sd(x, mean = 10, sd = 3, weights = w), "positive")
 })
 
 test_that("Re-scaled weights.", {

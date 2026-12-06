@@ -142,7 +142,7 @@ el_glm <- function(formula,
   mf$drop.unused.levels <- TRUE
   mf[[1L]] <- quote(stats::model.frame)
   mf <- eval(mf, parent.frame())
-  glm_control <- do.call("glm.control", list(...))
+  glm_control <- stats::glm.control(...)
   mt <- attr(mf, "terms")
   y <- model.response(mf, "any")
   if (length(dim(y)) == 1L) {
