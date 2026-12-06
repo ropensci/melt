@@ -54,17 +54,23 @@ Eigen::MatrixXd compute_confidence_intervals(
     // approximate lower bound by numerical search
     while (lower_ub - lower_lb > tol)
     {
+      const double mid = (lower_lb + lower_ub) / 2.0;
+      // stop once no representable midpoint remains
+      if (!(mid > lower_lb && mid < lower_ub))
+      {
+        break;
+      }
       if (2.0 * CEL(method, par0, x, lhs,
-                    Eigen::Matrix<double, 1, 1>((lower_lb + lower_ub) / 2.0),
+                    Eigen::Matrix<double, 1, 1>(mid),
                     maxit, maxit_l, tol, tol_l, gamma, test_th, w)
                     .nllr >
           cutoff)
       {
-        lower_lb = (lower_lb + lower_ub) / 2.0;
+        lower_lb = mid;
       }
       else
       {
-        lower_ub = (lower_lb + lower_ub) / 2.0;
+        lower_ub = mid;
       }
     }
     ci(i, 0) = lower_ub;
@@ -84,17 +90,23 @@ Eigen::MatrixXd compute_confidence_intervals(
     // approximate upper bound by numerical search
     while (upper_ub - upper_lb > tol)
     {
+      const double mid = (upper_lb + upper_ub) / 2.0;
+      // stop once no representable midpoint remains
+      if (!(mid > upper_lb && mid < upper_ub))
+      {
+        break;
+      }
       if (2.0 * CEL(method, par0, x, lhs,
-                    Eigen::Matrix<double, 1, 1>((upper_lb + upper_ub) / 2.0),
+                    Eigen::Matrix<double, 1, 1>(mid),
                     maxit, maxit_l, tol, tol_l, gamma, test_th, w)
                     .nllr >
           cutoff)
       {
-        upper_ub = (upper_lb + upper_ub) / 2.0;
+        upper_ub = mid;
       }
       else
       {
-        upper_lb = (upper_lb + upper_ub) / 2.0;
+        upper_lb = mid;
       }
     }
     ci(i, 1) = upper_lb;
@@ -147,17 +159,23 @@ Eigen::MatrixXd compute_confidence_intervals_EMLT(
     // approximate lower bound by numerical search
     while (lower_ub - lower_lb > tol)
     {
+      const double mid = (lower_lb + lower_ub) / 2.0;
+      // stop once no representable midpoint remains
+      if (!(mid > lower_lb && mid < lower_ub))
+      {
+        break;
+      }
       if (2.0 * CEL(method, par0, x, l,
-                    Eigen::Matrix<double, 1, 1>((lower_lb + lower_ub) / 2.0),
+                    Eigen::Matrix<double, 1, 1>(mid),
                     maxit, maxit_l, tol, tol_l, gamma, test_th, w)
                     .nllr >
           cv)
       {
-        lower_lb = (lower_lb + lower_ub) / 2.0;
+        lower_lb = mid;
       }
       else
       {
-        lower_ub = (lower_lb + lower_ub) / 2.0;
+        lower_ub = mid;
       }
     }
     ci(i, 0) = lower_ub;
@@ -176,17 +194,23 @@ Eigen::MatrixXd compute_confidence_intervals_EMLT(
     // approximate upper bound by numerical search
     while (upper_ub - upper_lb > tol)
     {
+      const double mid = (upper_lb + upper_ub) / 2.0;
+      // stop once no representable midpoint remains
+      if (!(mid > upper_lb && mid < upper_ub))
+      {
+        break;
+      }
       if (2.0 * CEL(method, par0, x, l,
-                    Eigen::Matrix<double, 1, 1>((upper_lb + upper_ub) / 2.0),
+                    Eigen::Matrix<double, 1, 1>(mid),
                     maxit, maxit_l, tol, tol_l, gamma, test_th, w)
                     .nllr >
           cv)
       {
-        upper_ub = (upper_lb + upper_ub) / 2.0;
+        upper_ub = mid;
       }
       else
       {
-        upper_lb = (upper_lb + upper_ub) / 2.0;
+        upper_lb = mid;
       }
     }
     ci(i, 1) = upper_lb;

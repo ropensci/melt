@@ -28,6 +28,15 @@ test_that("`level` == 1.", {
   expect_equal(ci[2], Inf)
   expect_equal(ci2[1], 0)
   expect_equal(ci2[2], Inf)
+  fit3 <- el_lm(mpg ~ wt + qsec, data = mtcars)
+  ci3 <- confint(fit3, level = 1)
+  expect_true(all(ci3[, 1L] == -Inf & ci3[, 2L] == Inf))
+  expect_identical(rownames(ci3), names(coef(fit3)))
+  expect_identical(rownames(confint(fit3, level = 0)), names(coef(fit3)))
+  expect_identical(
+    confint(fit, level = 1, cv = 3.84),
+    confint(fit, cv = 3.84)
+  )
 })
 
 test_that("`level` == 0.", {
@@ -103,4 +112,10 @@ test_that("`ELMT` objects.", {
   expect_true(getEstimates(out)[1L] > out2[1L, 1L])
   expect_true(getEstimates(out)[2L] < out2[2L, 2L])
   expect_true(getEstimates(out)[2L] > out2[2L, 1L])
+})
+
+test_that("Bisection stops at the floating-point resolution of the endpoints.", {
+  ctrl <- el_control(tol = .Machine$double.eps, nthreads = 1L)
+  fit <- el_lm(mpg ~ wt, data = mtcars, control = ctrl)
+  expect_true(all(is.finite(confint(fit))))
 })

@@ -40,14 +40,16 @@ setMethod("confint", "EL", function(object,
   # Number of rows of the confidence interval matrix
   p <- length(idx)
   level <- assert_number(level, lower = 0, upper = 1, finite = TRUE)
-  if (isTRUE(all.equal(level, 0))) {
+  if (is.null(cv) && isTRUE(all.equal(level, 0))) {
     ci <- matrix(rep(est[idx], 2L), ncol = 2L)
-    colnames(ci) <- c("lower", "upper")
+    dimnames(ci) <- list(pnames, c("lower", "upper"))
     return(ci)
-  } else if (isTRUE(all.equal(level, 1))) {
+  } else if (is.null(cv) && isTRUE(all.equal(level, 1))) {
     ci <- matrix(NA_real_, nrow = p, ncol = 2L)
-    ci[which(!is.na(idx)), ] <- c(if (is(object, "SD")) 0 else -Inf, Inf)
-    colnames(ci) <- c("lower", "upper")
+    ok <- which(!is.na(idx))
+    ci[ok, 1L] <- if (is(object, "SD")) 0 else -Inf
+    ci[ok, 2L] <- Inf
+    dimnames(ci) <- list(pnames, c("lower", "upper"))
     return(ci)
   }
   method <- getMethodEL(object)

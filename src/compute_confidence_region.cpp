@@ -57,6 +57,11 @@ Rcpp::NumericVector compute_confidence_region(
     while (lower_ub - lower_lb > tol)
     {
       const double avg = (lower_lb + lower_ub) / 2.0;
+      // stop once no representable midpoint remains
+      if (!(avg > lower_lb && avg < lower_ub))
+      {
+        break;
+      }
       if (2.0 * CEL(method, par0, x, lhs, est + avg * direction, maxit, maxit_l,
                     tol, tol_l, gamma, test_th, w).nllr > cv)
       {
