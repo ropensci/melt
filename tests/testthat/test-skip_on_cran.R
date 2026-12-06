@@ -506,3 +506,23 @@ test_that("`el_glm()` (quasipoisson - sqrt).", {
   expect_s4_class(out, "ELMT")
   expect_s4_class(wout, "ELMT")
 })
+
+test_that("`quasipoisson` and `poisson` give the same tests for coefficients.", {
+  skip_on_cran()
+  set.seed(42)
+  n <- 80
+  x1 <- runif(n, 0, 2)
+  x2 <- runif(n)
+  y <- rpois(n, exp(1 + 0.3 * x1 - 0.2 * x2))
+  df <- data.frame(y, x1, x2)
+  for (link in c("log", "identity", "sqrt")) {
+    qfit <- el_glm(y ~ x1 + x2, family = quasipoisson(link), data = df)
+    pfit <- el_glm(y ~ x1 + x2, family = poisson(link), data = df)
+    expect_equal(sigTests(qfit)$statistic[-1L], sigTests(pfit)$statistic[-1L],
+      tolerance = 1e-06
+    )
+    expect_equal(confint(qfit, parm = "x1"), confint(pfit, parm = "x1"),
+      tolerance = 1e-06
+    )
+  }
+})

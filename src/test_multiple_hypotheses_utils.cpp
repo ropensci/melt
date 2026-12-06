@@ -168,23 +168,23 @@ Eigen::MatrixXd w_qpoi_identity(const Eigen::Ref<const Eigen::MatrixXd> &x,
   out.topLeftCorner(p, p) = -(
       xmat.transpose() * (xmat.array().colwise() *
                           (std::pow(phi, -1) * y *
-                           ((DBL_EPSILON + (xmat * par + s).array()).pow(-2))))
+                           ((DBL_EPSILON + (xmat * beta + s).array()).pow(-2))))
                              .matrix());
   out.topRightCorner(p, 1) =
       -std::pow(phi, -2) *
       (xmat.array().colwise() *
-       (y * inverse(DBL_EPSILON + (xmat * par + s).array()) - 1.0))
+       (y * inverse(DBL_EPSILON + (xmat * beta + s).array()) - 1.0))
           .colwise()
           .sum()
           .transpose();
   out.bottomLeftCorner(1, p) =
       -std::pow(phi, -2) *
       (xmat.array().colwise() *
-       (square(y) * (DBL_EPSILON + (xmat * par + s).array()).pow(-2) - 1.0))
+       (square(y) * (DBL_EPSILON + (xmat * beta + s).array()).pow(-2) - 1.0))
           .colwise()
           .sum();
   out(p, p) = ((-2.0 * std::pow(phi, -3) *
-                inverse(DBL_EPSILON + (xmat * par + s).array()) *
+                inverse(DBL_EPSILON + (xmat * beta + s).array()) *
                 square(y - (xmat * beta + s).array())) +
                std::pow(phi, -2))
                   .sum();
@@ -204,28 +204,28 @@ Eigen::MatrixXd w_qpoi_sqrt(const Eigen::Ref<const Eigen::MatrixXd> &x,
       -2.0 * std::pow(phi, -1) *
       (xmat.transpose() *
        (xmat.array().colwise() *
-        (y * (DBL_EPSILON + (xmat * par + s).array()).pow(-2) + 1.0))
+        (y * (DBL_EPSILON + (xmat * beta + s).array()).pow(-2) + 1.0))
            .matrix());
   out.topRightCorner(p, 1) = -2.0 * std::pow(phi, -2) *
                              (xmat.array().colwise() *
-                              (inverse(DBL_EPSILON + (xmat * par + s).array()) *
-                               (y - square(y - (xmat * beta + s).array()))))
+                              (inverse(DBL_EPSILON + (xmat * beta + s).array()) *
+                               (y - (xmat * beta + s).array().square())))
                                  .colwise()
                                  .sum()
                                  .transpose();
   out.bottomLeftCorner(1, p) =
       -2.0 * std::pow(phi, -2) *
       (xmat.array().colwise() *
-       (inverse(DBL_EPSILON + (xmat * par + s).array()) *
-        (y - square(y - (xmat * beta + s).array())) *
-        ((DBL_EPSILON + (xmat * par + s).array()).pow(-2) *
-             (y - square(y - (xmat * beta + s).array())) +
+       (inverse(DBL_EPSILON + (xmat * beta + s).array()) *
+        (y - (xmat * beta + s).array().square()) *
+        ((DBL_EPSILON + (xmat * beta + s).array()).pow(-2) *
+             (y - (xmat * beta + s).array().square()) +
          2.0)))
           .colwise()
           .sum();
   out(p, p) = (-2.0 * std::pow(phi, -3) *
-                   (DBL_EPSILON + (xmat * par + s).array()).pow(-2) *
-                   square(y - square(y - (xmat * beta + s).array())) +
+                   (DBL_EPSILON + (xmat * beta + s).array()).pow(-2) *
+                   square(y - (xmat * beta + s).array().square()) +
                std::pow(phi, -2))
                   .sum();
   return static_cast<double>(x.rows()) * out.inverse();

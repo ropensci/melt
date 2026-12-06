@@ -39,7 +39,8 @@ Rcpp::NumericVector compute_bootstrap_calibration(
       const Eigen::Ref<const Eigen::VectorXd> &,
       const Eigen::Ref<const Eigen::VectorXd> &)>
       x0_fn = transform_x_fn(method);
-  const Eigen::MatrixXd g0 = g_fn(x0_fn(x, par, est), par);
+  const Eigen::MatrixXd g0 =
+      g_fn(x0_fn(x, par.head(est.size()), est), par);
   // initialize seed
   dqrng::xoshiro256plusplus gen(seed);
   // discrete uniform distribution
