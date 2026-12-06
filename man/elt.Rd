@@ -83,7 +83,7 @@ fit <- el_mean(precip, 32)
 elt(fit, rhs = 100, calibrate = "ael")
 
 ## Bootstrap calibration
-elt(fit, rhs = 32, calibrate = "boot")
+elt(fit, rhs = 32, calibrate = "boot", control = el_control(nthreads = 1))
 
 ## F calibration
 elt(fit, rhs = 32, calibrate = "f")

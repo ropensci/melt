@@ -1,4 +1,5 @@
 test_that("Bootstrap calibration for `elt()`.", {
+  ctrl <- el_control(nthreads = 1L)
   fit <- el_mean(precip, par = 60)
   fit2 <- el_glm(gear ~ 1,
     family = quasipoisson("log"), data = mtcars
@@ -13,16 +14,29 @@ test_that("Bootstrap calibration for `elt()`.", {
   fit8 <- el_glm(gear ~ mpg + disp, family = poisson("sqrt"), data = mtcars)
   fit9 <- el_glm(wool ~ ., family = binomial("logit"), data = warpbreaks)
   fit10 <- el_glm(wool ~ ., family = binomial("probit"), data = warpbreaks)
-  expect_s4_class(elt(fit, rhs = 65, calibrate = "boot"), "ELT")
+  expect_s4_class(elt(fit, rhs = 65, calibrate = "boot", control = ctrl), "ELT")
   expect_s4_class(elt(fit,
-    rhs = 65, calibrate = "boot", control = el_control(seed = 258)
+    rhs = 65, calibrate = "boot",
+    control = el_control(seed = 258, nthreads = 1L)
   ), "ELT")
-  expect_s4_class(elt(fit2, rhs = coef(fit2), calibrate = "boot"), "ELT")
-  expect_s4_class(elt(fit3, rhs = coef(fit3), calibrate = "boot"), "ELT")
-  expect_s4_class(elt(fit4, rhs = coef(fit4), calibrate = "boot"), "ELT")
-  expect_s4_class(elt(fit5, rhs = coef(fit5), calibrate = "boot"), "ELT")
-  expect_s4_class(elt(fit6, rhs = coef(fit6), calibrate = "boot"), "ELT")
-  expect_s4_class(elt(fit7, rhs = coef(fit7), calibrate = "boot"), "ELT")
+  expect_s4_class(elt(fit2,
+    rhs = coef(fit2), calibrate = "boot", control = ctrl
+  ), "ELT")
+  expect_s4_class(elt(fit3,
+    rhs = coef(fit3), calibrate = "boot", control = ctrl
+  ), "ELT")
+  expect_s4_class(elt(fit4,
+    rhs = coef(fit4), calibrate = "boot", control = ctrl
+  ), "ELT")
+  expect_s4_class(elt(fit5,
+    rhs = coef(fit5), calibrate = "boot", control = ctrl
+  ), "ELT")
+  expect_s4_class(elt(fit6,
+    rhs = coef(fit6), calibrate = "boot", control = ctrl
+  ), "ELT")
+  expect_s4_class(elt(fit7,
+    rhs = coef(fit7), calibrate = "boot", control = ctrl
+  ), "ELT")
   expect_lt(critVal(elt(fit8,
     rhs = coef(fit8), calibrate = "boot",
     control = el_control(b = 1000L, seed = 1L, nthreads = 1L)
@@ -32,8 +46,12 @@ test_that("Bootstrap calibration for `elt()`.", {
     rhs = coef(fit11), calibrate = "boot",
     control = el_control(b = 500L, seed = 1L, nthreads = 1L)
   ), "ELT")
-  expect_s4_class(elt(fit9, rhs = coef(fit9), calibrate = "boot"), "ELT")
-  expect_s4_class(elt(fit10, rhs = coef(fit10), calibrate = "boot"), "ELT")
+  expect_s4_class(elt(fit9,
+    rhs = coef(fit9), calibrate = "boot", control = ctrl
+  ), "ELT")
+  expect_s4_class(elt(fit10,
+    rhs = coef(fit10), calibrate = "boot", control = ctrl
+  ), "ELT")
 })
 
 test_that("Parallel computation yields the same results (gaussian - log).", {

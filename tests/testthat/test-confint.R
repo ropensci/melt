@@ -63,7 +63,9 @@ test_that("`nthreads` == 1.", {
   fit <- el_lm(mpg ~ disp + hp + wt + qsec)
   parm <- rep(c(2, 5, 1), times = 10)
   ci1 <- confint(fit, parm = parm, control = el_control(nthreads = 1L))
-  ci2 <- confint(fit, parm = parm)
+  ci2 <- confint(fit,
+    parm = parm, control = el_control(nthreads = min(2L, get_max_threads()))
+  )
   expect_equal(ci1, ci2)
 })
 
