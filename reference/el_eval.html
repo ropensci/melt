@@ -104,7 +104,7 @@ $$R(\theta) =
   \max_{p_i}\left\{\prod_{i = 1}^n np_i :
   \sum_{i = 1}^n p_i g(X_i, \theta) = 0, p_i \geq 0, \sum_{i = 1}^n p_i = 1
   \right\}.$$
-<code><a href="el_mean.html">el_mean()</a></code> computes the empirical log-likelihood ratio statistic
+<code>el_eval()</code> computes the empirical log-likelihood ratio statistic
 \(-2\log R(\theta)\) with the \(n\) by \(p\) numeric matrix <code>g</code>,
 whose \(i\)th row is \(g(X_i, \theta)\). Since the estimating function
 can be arbitrary, <code>el_eval()</code> does not return an object of class

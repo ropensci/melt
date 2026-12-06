@@ -5,10 +5,42 @@ S4 class for a summary of
 
 ## Slots
 
-- `aliased`:
+- `estimates`:
 
-  A named logical vector showing if the original coefficients are
-  aliased.
+  A list of numeric vectors of the estimates of the linear hypotheses.
+
+- `statistic`:
+
+  A numeric vector of minus twice the (constrained) empirical
+  log-likelihood ratios with asymptotic chi-square distributions.
+
+- `df`:
+
+  An integer vector of the marginal degrees of freedom of the statistic.
+
+- `pval`:
+
+  A numeric vector for the multiplicity adjusted \\p\\-values.
+
+- `cv`:
+
+  A single numeric for the multiplicity adjusted critical value.
+
+- `rhs`:
+
+  A numeric vector for the right-hand sides of the hypotheses.
+
+- `lhs`:
+
+  A numeric matrix for the left-hand side of the hypotheses.
+
+- `alpha`:
+
+  A single numeric for the overall significance level.
+
+- `calibrate`:
+
+  A single character for the calibration method used.
 
 ## Examples
 

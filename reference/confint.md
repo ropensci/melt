@@ -24,18 +24,26 @@ confint(object, cv = NULL, control = NULL)
 
   A specification of which parameters are to be given confidence
   intervals, either a vector of numbers or a vector of names. If
-  missing, all parameters are considered.
+  missing, all parameters are considered. Not used for
+  [ELMT](https://docs.ropensci.org/melt/reference/ELMT-class.md), where
+  intervals are given for all hypotheses.
 
 - level:
 
   A single numeric for the confidence level required. Defaults to
-  `0.95`.
+  `0.95`. Not used for
+  [ELMT](https://docs.ropensci.org/melt/reference/ELMT-class.md), where
+  the level is set by `alpha` in
+  [`elmt()`](https://docs.ropensci.org/melt/reference/elmt.md).
 
 - cv:
 
   A single numeric for the critical value for calibration of empirical
   likelihood ratio statistic. Defaults to `NULL` and set to
-  `qchisq(level, 1L)`. If non-`NULL`, `level` is ignored.
+  `qchisq(level, 1L)`, or to the multiplicity adjusted critical value in
+  `object` for
+  [ELMT](https://docs.ropensci.org/melt/reference/ELMT-class.md). If
+  non-`NULL`, `level` is ignored.
 
 - control:
 

@@ -43,9 +43,6 @@ contains the results.
   - `convergence` A logical vector for the convergence status of each
     parameter.
 
-  - `cstr` A single logical for whether constrained EL optimization is
-    performed or not.
-
 - `call`:
 
   A matched call.
@@ -73,6 +70,9 @@ contains the results.
     performed.
 
   - `convergence` A single logical for the convergence status.
+
+  - `cstr` A single logical for whether constrained EL optimization is
+    performed or not.
 
 - `logp`:
 

@@ -92,7 +92,7 @@ available: `"ael"` (adjusted empirical likelihood calibration), `"boot"`
 (\\F\\ calibration). When `lhs` is not `NULL`, only `"chisq"` is
 available. `"f"` is applicable only to the mean parameter. The `an` slot
 in `control` applies specifically to `"ael"`, while the `nthreads`,
-`seed`, and `B` slots apply to `"boot"`.
+`seed`, and `b` slots apply to `"boot"`.
 
 ## References
 

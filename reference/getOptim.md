@@ -45,6 +45,9 @@ A list with the following optimization results:
 
 - `convergence` A single logical for the convergence status.
 
+- `cstr` A single logical for whether constrained EL optimization is
+  performed or not.
+
 ## See also
 
 [EL](https://docs.ropensci.org/melt/reference/EL-class.md),

@@ -68,6 +68,9 @@ contains the results.
 
   - `convergence` A single logical for the convergence status.
 
+  - `cstr` A single logical for whether constrained EL optimization is
+    performed or not.
+
 - `logp`:
 
   A numeric vector of the log probabilities of the (constrained)

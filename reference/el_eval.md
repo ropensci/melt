@@ -78,12 +78,11 @@ that there exists an unique \\\theta_0\\ that solves the above equation.
 Given a value of \\\theta\\, the (profile) empirical likelihood ratio is
 defined by \$\$R(\theta) = \max\_{p_i}\left\\\prod\_{i = 1}^n np_i :
 \sum\_{i = 1}^n p_i g(X_i, \theta) = 0, p_i \geq 0, \sum\_{i = 1}^n p_i
-= 1 \right\\.\$\$
-[`el_mean()`](https://docs.ropensci.org/melt/reference/el_mean.md)
-computes the empirical log-likelihood ratio statistic \\-2\log
-R(\theta)\\ with the \\n\\ by \\p\\ numeric matrix `g`, whose \\i\\th
-row is \\g(X_i, \theta)\\. Since the estimating function can be
-arbitrary, `el_eval()` does not return an object of class
+= 1 \right\\.\$\$ `el_eval()` computes the empirical log-likelihood
+ratio statistic \\-2\log R(\theta)\\ with the \\n\\ by \\p\\ numeric
+matrix `g`, whose \\i\\th row is \\g(X_i, \theta)\\. Since the
+estimating function can be arbitrary, `el_eval()` does not return an
+object of class
 [EL](https://docs.ropensci.org/melt/reference/EL-class.md), and the
 associated generics and methods are not applicable.
 

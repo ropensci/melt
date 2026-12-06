@@ -86,12 +86,12 @@ finite conditional variances. Then the least square estimator of
 \\{g(Z_i, \theta)} = {(Y_i - X_i^\top \theta)X_i}\\ and the (profile)
 empirical likelihood ratio is defined by \$\$R(\theta) =
 \max\_{p_i}\left\\\prod\_{i = 1}^n np_i : \sum\_{i = 1}^n p_i g(Z_i,
-\theta) = \theta,\\ p_i \geq 0,\\ \sum\_{i = 1}^n p_i = 1 \right\\.\$\$
+\theta) = 0,\\ p_i \geq 0,\\ \sum\_{i = 1}^n p_i = 1 \right\\.\$\$
 `el_lm()` first computes the parameter estimates by calling
 [`lm.fit()`](https://rdrr.io/r/stats/lmfit.html) (with `...` if any)
 with the `model.frame` and `model.matrix` obtained from the `formula`.
 Note that the maximum empirical likelihood estimator is the same as the
-the quasi-maximum likelihood estimator in our model. Next, it tests
+quasi-maximum likelihood estimator in our model. Next, it tests
 hypotheses based on asymptotic chi-square distributions of the empirical
 likelihood ratio statistics. Included in the tests are overall test with
 \$\$H_0: \theta_1 = \theta_2 = \cdots = \theta\_{p-1} = 0,\$\$ and

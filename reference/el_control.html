@@ -118,7 +118,7 @@ threads. For better performance, it is generally recommended in most
 platforms to limit the number of threads to the number of physical cores.
 Note that it applies to the following functions that involve multiple
 evaluations or optimizations: <code><a href="confint.html">confint()</a></code>, <code><a href="confreg.html">confreg()</a></code>, <code><a href="el_lm.html">el_lm()</a></code>,
-<code><a href="el_glm.html">el_glm()</a></code>, <code><a href="eld.html">eld()</a></code>, and <code><a href="elt.html">elt()</a></code>.</p></dd>
+<code><a href="el_glm.html">el_glm()</a></code>, and <code><a href="elt.html">elt()</a></code>.</p></dd>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
@@ -127,16 +127,18 @@ only applies to <code><a href="elt.html">elt()</a></code> when <code>calibrate</
 <code>NULL</code>. In this case, a seed is set to a random integer generated from 1 to
 the maximum integer supported by <span style="R">R</span> on the machine, which is determined by
 <code><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed()</a></code>. Only one seed is needed even when multiple threads are used
-with <code>nthreads</code>. Each thread is given a separate seed to produce a
-non-overlapping but reproducible sequence of random numbers. The
-Xoshiro256+ pseudo-random number generator is used internally to work with
-OpenMP.</p></dd>
+with <code>nthreads</code>. Each thread jumps ahead from the seed to a separate,
+non-overlapping sequence of random numbers. Results are reproducible for
+the same <code>seed</code> and <code>nthreads</code>, but can differ when the number of threads
+changes or when OpenMP is not available. The Xoshiro256++ pseudo-random
+number generator is used internally to work with OpenMP.</p></dd>
 
 
 <dt id="arg-an">an<a class="anchor" aria-label="anchor" href="#arg-an"></a></dt>
 <dd><p>A single numeric representing the scaling factor for adjusted
 empirical likelihood calibration. It only applies to <code><a href="elt.html">elt()</a></code> when
-<code>calibrate</code> is set to <code>"ael"</code>. Defaults to <code>NULL</code>.</p></dd>
+<code>calibrate</code> is set to <code>"ael"</code>. Defaults to <code>NULL</code>, in which case
+<code>log(n) / 2</code> is used, where \(n\) is the number of observations.</p></dd>
 
 
 <dt id="arg-b">b<a class="anchor" aria-label="anchor" href="#arg-b"></a></dt>

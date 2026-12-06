@@ -44,11 +44,11 @@ An object of class
 
 ## Details
 
-Let \\X_i\\ be independent and identically random variable from an
-unknown distribution \\P\\ for \\i = 1, \dots, n\\. We assume that
-\\{\textrm{E}\[X_i\]} = {\mu_0}\\ is known and that \\P\\ has a variance
-\\\sigma_0^2\\. Given a value of \\\sigma\\, the (profile) empirical
-likelihood ratio is defined by \$\$R(\sigma) =
+Let \\X_i\\ be independent and identically distributed random variables
+from an unknown distribution \\P\\ for \\i = 1, \dots, n\\. We assume
+that \\{\textrm{E}\[X_i\]} = {\mu_0}\\ is known and that \\P\\ has a
+variance \\\sigma_0^2\\. Given a value of \\\sigma\\, the (profile)
+empirical likelihood ratio is defined by \$\$R(\sigma) =
 \max\_{p_i}\left\\\prod\_{i = 1}^n np_i : \sum\_{i = 1}^n p_i (X_i -
 \mu_0)^2 = \sigma^2,\\ p_i \geq 0,\\ \sum\_{i = 1}^n p_i = 1
 \right\\.\$\$ `el_sd()` computes the empirical log-likelihood ratio

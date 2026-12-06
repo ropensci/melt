@@ -83,8 +83,7 @@ el_control(
   [`confint()`](https://docs.ropensci.org/melt/reference/confint.md),
   [`confreg()`](https://docs.ropensci.org/melt/reference/confreg.md),
   [`el_lm()`](https://docs.ropensci.org/melt/reference/el_lm.md),
-  [`el_glm()`](https://docs.ropensci.org/melt/reference/el_glm.md),
-  [`eld()`](https://docs.ropensci.org/melt/reference/eld.md), and
+  [`el_glm()`](https://docs.ropensci.org/melt/reference/el_glm.md), and
   [`elt()`](https://docs.ropensci.org/melt/reference/elt.md).
 
 - seed:
@@ -96,16 +95,19 @@ el_control(
   integer supported by R on the machine, which is determined by
   [`set.seed()`](https://rdrr.io/r/base/Random.html). Only one seed is
   needed even when multiple threads are used with `nthreads`. Each
-  thread is given a separate seed to produce a non-overlapping but
-  reproducible sequence of random numbers. The Xoshiro256+ pseudo-random
-  number generator is used internally to work with OpenMP.
+  thread jumps ahead from the seed to a separate, non-overlapping
+  sequence of random numbers. Results are reproducible for the same
+  `seed` and `nthreads`, but can differ when the number of threads
+  changes or when OpenMP is not available. The Xoshiro256++
+  pseudo-random number generator is used internally to work with OpenMP.
 
 - an:
 
   A single numeric representing the scaling factor for adjusted
   empirical likelihood calibration. It only applies to
   [`elt()`](https://docs.ropensci.org/melt/reference/elt.md) when
-  `calibrate` is set to `"ael"`. Defaults to `NULL`.
+  `calibrate` is set to `"ael"`. Defaults to `NULL`, in which case
+  `log(n) / 2` is used, where \\n\\ is the number of observations.
 
 - b:
 

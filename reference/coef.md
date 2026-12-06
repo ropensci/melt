@@ -38,9 +38,8 @@ argument.
 - `coef(EL)`: Extracts the numeric vector of the maximum empirical
   likelihood estimates.
 
-- `coef(ELMT)`: Extracts the list of numeric vectors of the maximum
-  empirical likelihood estimates. Each element of the list corresponds
-  to a distinct hypothesis.
+- `coef(ELMT)`: Extracts the numeric vector of the maximum empirical
+  likelihood estimates.
 
 - `coef(SummaryEL)`: Extracts the numeric vector of the maximum
   empirical likelihood estimates.

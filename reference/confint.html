@@ -62,18 +62,21 @@
 <dt id="arg-parm">parm<a class="anchor" aria-label="anchor" href="#arg-parm"></a></dt>
 <dd><p>A specification of which parameters are to be given confidence
 intervals, either a vector of numbers or a vector of names. If missing, all
-parameters are considered.</p></dd>
+parameters are considered. Not used for <a href="ELMT-class.html">ELMT</a>, where
+intervals are given for all hypotheses.</p></dd>
 
 
 <dt id="arg-level">level<a class="anchor" aria-label="anchor" href="#arg-level"></a></dt>
 <dd><p>A single numeric for the confidence level required. Defaults to
-<code>0.95</code>.</p></dd>
+<code>0.95</code>. Not used for <a href="ELMT-class.html">ELMT</a>, where the level is set by <code>alpha</code>
+in <code><a href="elmt.html">elmt()</a></code>.</p></dd>
 
 
 <dt id="arg-cv">cv<a class="anchor" aria-label="anchor" href="#arg-cv"></a></dt>
 <dd><p>A single numeric for the critical value for calibration of
 empirical likelihood ratio statistic. Defaults to <code>NULL</code> and set to
-<code>qchisq(level, 1L)</code>. If non-<code>NULL</code>, <code>level</code> is ignored.</p></dd>
+<code>qchisq(level, 1L)</code>, or to the multiplicity adjusted critical value in
+<code>object</code> for <a href="ELMT-class.html">ELMT</a>. If non-<code>NULL</code>, <code>level</code> is ignored.</p></dd>
 
 
 <dt id="arg-control">control<a class="anchor" aria-label="anchor" href="#arg-control"></a></dt>
