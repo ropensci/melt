@@ -135,16 +135,16 @@ we set a large threshold value using <code><a href="../reference/el_control.html
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;  expr        min          lq        mean      median          uq        max</span></span>
-<span><span class="co">#&gt;  n1e2    334.486    368.3315    422.1017    401.1855    481.9545    580.411</span></span>
-<span><span class="co">#&gt;  n1e3    817.673    957.1095   2218.7721   1016.0665   1116.4005 115416.119</span></span>
-<span><span class="co">#&gt;  n1e4   6977.238   8168.4050   9434.5086   9563.2035  10127.1050  14719.922</span></span>
-<span><span class="co">#&gt;  n1e5 115264.214 206901.4000 246939.4544 252420.3155 314168.1520 453141.475</span></span>
-<span><span class="co">#&gt;  neval cld</span></span>
-<span><span class="co">#&gt;    100  a </span></span>
-<span><span class="co">#&gt;    100  a </span></span>
-<span><span class="co">#&gt;    100  a </span></span>
-<span><span class="co">#&gt;    100   b</span></span>
+<span><span class="co">#&gt;  expr       min          lq        mean      median         uq        max neval</span></span>
+<span><span class="co">#&gt;  n1e2    336.71    362.9195    402.2079    379.6185    437.545    536.908   100</span></span>
+<span><span class="co">#&gt;  n1e3    814.52    934.2430   2147.4186    996.2905   1089.484 111670.787   100</span></span>
+<span><span class="co">#&gt;  n1e4   6898.25   8072.0940   9312.2385   9364.6990   9831.507  14407.416   100</span></span>
+<span><span class="co">#&gt;  n1e5 112381.88 198718.5600 233891.0460 230188.7780 295481.282 422253.181   100</span></span>
+<span><span class="co">#&gt;  cld</span></span>
+<span><span class="co">#&gt;   a </span></span>
+<span><span class="co">#&gt;   a </span></span>
+<span><span class="co">#&gt;   a </span></span>
+<span><span class="co">#&gt;    b</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: `aes_string()` was deprecated in ggplot2 3.0.0.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use tidy evaluation idioms with `aes()`.</span></span>
@@ -187,11 +187,11 @@ sizes.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result2</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;  expr       min          lq        mean     median         uq        max neval</span></span>
-<span><span class="co">#&gt;    p5   519.981    583.1995    647.0769    644.190    685.156    827.727   100</span></span>
-<span><span class="co">#&gt;   p25  1701.743   1753.2705   2002.7528   1852.572   1940.322   7723.526   100</span></span>
-<span><span class="co">#&gt;  p100 10482.277  11495.7900  12926.7165  12581.445  13886.355  25531.687   100</span></span>
-<span><span class="co">#&gt;  p400 91645.774 102580.1970 117510.7013 109409.821 125074.944 330071.264   100</span></span>
+<span><span class="co">#&gt;  expr       min         lq        mean      median         uq       max neval</span></span>
+<span><span class="co">#&gt;    p5   531.139    565.335    609.1528    590.3465    655.534    754.03   100</span></span>
+<span><span class="co">#&gt;   p25  1702.830   1750.050   1945.7951   1784.8165   1872.337   7551.70   100</span></span>
+<span><span class="co">#&gt;  p100 10295.316  11455.329  12713.8609  12466.6975  13773.815  25333.07   100</span></span>
+<span><span class="co">#&gt;  p400 90381.165 101093.071 115567.9170 108218.8285 123377.962 321755.38   100</span></span>
 <span><span class="co">#&gt;  cld</span></span>
 <span><span class="co">#&gt;  a  </span></span>
 <span><span class="co">#&gt;  a  </span></span>
