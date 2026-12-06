@@ -66,6 +66,12 @@ test_that("No intercept.", {
   expect_s4_class(fit, "LM")
 })
 
+test_that("`cstr` reflects whether constrained optimization is performed.", {
+  expect_true(getOptim(el_lm(mpg ~ wt, data = mtcars))$cstr)
+  expect_false(getOptim(el_lm(mpg ~ 1, data = mtcars))$cstr)
+  expect_false(getOptim(el_lm(mpg ~ -1 + wt, data = mtcars))$cstr)
+})
+
 test_that("`print()` method.", {
   fit <- el_lm(mpg ~ disp + hp, data = mtcars)
   expect_output(show(fit))

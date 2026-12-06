@@ -149,14 +149,14 @@ setMethod("elt", "QGLM", function(object,
     }
     optim <- validate_optim(out$optim)
     names(optim$par) <- nm
-    optim$cstr <- TRUE
+    optim$cstr <- FALSE
     cal <- calibrate(
       calibrate, alpha, out$statistic, length(par), par, object, control
     )
     return(new("ELT",
       optim = optim, logp = setNames(out$logp, onames), logl = out$logl,
       loglr = out$loglr, statistic = out$statistic, df = length(par),
-      pval = unname(cal["pval"]), cv = unname(cal["cv"]), rhs = par, lhs = h$l,
+      pval = unname(cal["pval"]), cv = unname(cal["cv"]), rhs = h$r, lhs = h$l,
       alpha = alpha, calibrate = calibrate, control = control
     ))
   }

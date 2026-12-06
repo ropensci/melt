@@ -153,6 +153,8 @@ test_that("`QGLM` class.", {
   expect_s4_class(out, "ELT")
   expect_s4_class(out2, "ELT")
   expect_s4_class(out3, "ELT")
+  expect_length(out@rhs, 3L)
+  expect_false(getOptim(out)$cstr)
 })
 
 test_that("`calibrate` is case-insensitive.", {

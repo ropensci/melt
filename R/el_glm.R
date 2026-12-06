@@ -232,7 +232,7 @@ el_glm <- function(formula,
     )
     optim <- validate_optim(out$optim)
     names(optim$par) <- c(pnames, "phi")
-    optim$cstr <- intercept
+    optim$cstr <- TRUE
   } else {
     class <- "GLM"
     npar <- p
@@ -242,7 +242,7 @@ el_glm <- function(formula,
     )
     optim <- validate_optim(out$optim)
     names(optim$par) <- pnames
-    optim$cstr <- intercept
+    optim$cstr <- intercept && p > 1L
   }
   df <- if (intercept && p > 1L) p - 1L else p
   pval <- pchisq(out$statistic, df = df, lower.tail = FALSE)
