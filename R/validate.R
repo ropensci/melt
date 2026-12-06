@@ -169,34 +169,33 @@ validate_lhs.character <- function(lhs, p, pnames) {
     "Length of `lhs` must be positive." = isTRUE(q > 0L),
     "Use `rhs` for equality comparison." = isFALSE(any(grepl("=", lhs)))
   )
-  out <- matrix(NA, nrow = q, ncol = p)
-  for (i in seq_len(q)) {
-    idx <- vapply(pnames,
-      FUN = \(j) {
-        grepl(j, x = lhs[i], fixed = TRUE)
-      },
-      FUN.VALUE = logical(1L)
-    )
-    sub0 <- gsub(paste(pnames, collapse = "|"), "(0)", x = lhs[i])
-    eval0 <- tryCatch(eval(parse(text = sub0)),
+  ph <- sprintf(".__melt_par_%d__", seq_len(p))
+  ord <- order(nchar(pnames), decreasing = TRUE)
+  ord <- ord[nzchar(pnames[ord])]
+  esc <- gsub("([][{}()+*^$|\\\\?.])", "\\\\\\1", pnames[ord], perl = TRUE)
+  pat <- paste(esc, collapse = "|")
+  ev <- function(expr, v) {
+    tryCatch(eval(expr, as.list(setNames(v, ph)), globalenv()),
       warning = \(x) NA, error = \(x) NA
     )
+  }
+  out <- matrix(0, nrow = q, ncol = p)
+  for (i in seq_len(q)) {
+    s <- lhs[i]
+    m <- gregexpr(pat, s, perl = TRUE)
+    regmatches(s, m) <- list(ph[match(regmatches(s, m)[[1L]], pnames)])
+    expr <- tryCatch(str2lang(s), error = \(x) NULL)
+    eval0 <- ev(expr, numeric(p))
     stopifnot(
       "Invalid `lhs` specified." = isTRUE(is.finite(eval0)),
       "Constants are not allowed in `lhs`." =
         isTRUE(abs(eval0) < sqrt(.Machine$double.eps))
     )
     for (j in seq_len(p)) {
-      if (idx[j]) {
-        sub1 <- gsub(pnames[j], "(1)", x = lhs[i], fixed = TRUE)
-        sub10 <- gsub(paste(pnames, collapse = "|"), "(0)", x = sub1)
-        eval10 <- tryCatch(eval(parse(text = sub10)),
-          warning = \(x) NA, error = \(x) NA
-        )
-        stopifnot("Invalid `lhs` specified." = isTRUE(is.finite(eval10)))
-        out[i, j] <- eval10
-      } else {
-        out[i, j] <- 0
+      if (grepl(ph[j], s, fixed = TRUE)) {
+        eval1 <- ev(expr, replace(numeric(p), j, 1))
+        stopifnot("Invalid `lhs` specified." = isTRUE(is.finite(eval1)))
+        out[i, j] <- eval1
       }
     }
   }

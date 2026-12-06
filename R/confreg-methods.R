@@ -27,10 +27,13 @@ setMethod("confreg", "EL", function(object,
     stopifnot("Length of `parm` must be two." = length(parm) == 2L)
     if (is.numeric(parm) && all(is.finite(parm))) {
       idx <- as.integer(parm)
+      stopifnot(
+        "`parm` is out of range." = all(idx >= 1L & idx <= length(est))
+      )
       est <- est[idx]
       pnames <- pnames[idx]
       stopifnot(
-        "Specify two parameters for `parm`." = length(unique(est)) == 2L
+        "Specify two parameters for `parm`." = length(unique(idx)) == 2L
       )
     } else if (is.character(parm)) {
       stopifnot(
@@ -45,7 +48,7 @@ setMethod("confreg", "EL", function(object,
       est <- est[idx]
       pnames <- pnames[idx]
       stopifnot(
-        "Specify two parameters for `parm`." = length(unique(est)) == 2L
+        "Specify two parameters for `parm`." = length(unique(idx)) == 2L
       )
     } else {
       stop("Invalid `parm` specified.")

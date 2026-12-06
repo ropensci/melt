@@ -14,6 +14,11 @@ test_that("Invalid `parm`.", {
   expect_error(confreg(fit, parm = c("error", "error2")))
   expect_error(confreg(fit, parm = c("hp", "hp")))
   expect_error(confreg(fit, parm = c(NaN, NA)))
+  expect_error(confreg(fit, parm = c(1, 3)))
+  expect_error(confreg(fit, parm = c(0, 1)))
+  fit2 <- el_mean(cbind(x = c(1, 2, 3, 4), y = c(4, 3, 2, 1)), par = c(2, 2))
+  expect_s4_class(confreg(fit2, parm = c(1, 2)), "ConfregEL")
+  expect_s4_class(confreg(fit2, parm = c("x", "y")), "ConfregEL")
   names(fit@coefficients) <- NULL
   expect_error(confreg(fit, parm = c("error", "error2")))
 })

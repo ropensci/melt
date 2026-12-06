@@ -183,3 +183,28 @@ test_that("AEL calibration is not applicable with weights.", {
   expect_error(elt(fit2, rhs = 4, calibrate = "ael"), "with weights")
   expect_error(elt(fit3, rhs = coef(fit3), calibrate = "ael"), "with weights")
 })
+
+test_that("Character `lhs` with names that contain other names.", {
+  fit <- el_lm(mpg ~ wt + I(wt^2), data = mtcars)
+  expect_identical(
+    elt(fit, lhs = "I(wt^2)")@statistic,
+    elt(fit, lhs = c(0, 0, 1))@statistic
+  )
+  df <- data.frame(y = mtcars$mpg, x = mtcars$wt, x2 = mtcars$hp)
+  fit2 <- el_lm(y ~ x + x2, data = df)
+  expect_identical(
+    elt(fit2, lhs = "x2 - x")@statistic,
+    elt(fit2, lhs = c(0, -1, 1))@statistic
+  )
+  fit3 <- el_lm(mpg ~ factor(cyl), data = mtcars)
+  expect_identical(
+    elt(fit3, lhs = "factor(cyl)6 - factor(cyl)8")@statistic,
+    elt(fit3, lhs = c(0, 1, -1))@statistic
+  )
+  x <- matrix(rnorm(500), ncol = 10)
+  fit4 <- el_mean(x, par = rep(0, 10))
+  expect_identical(
+    elt(fit4, rhs = 0, lhs = "par10 - par1")@statistic,
+    elt(fit4, rhs = 0, lhs = c(-1, rep(0, 8), 1))@statistic
+  )
+})
