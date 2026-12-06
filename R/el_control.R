@@ -31,19 +31,21 @@
 #'   platforms to limit the number of threads to the number of physical cores.
 #'   Note that it applies to the following functions that involve multiple
 #'   evaluations or optimizations: [confint()], [confreg()], [el_lm()],
-#'   [el_glm()], [eld()], and [elt()].
+#'   [el_glm()], and [elt()].
 #' @param seed A single integer for the seed for random number generation. It
 #'   only applies to [elt()] when `calibrate` is set to `"boot"`. Defaults to
 #'   `NULL`. In this case, a seed is set to a random integer generated from 1 to
 #'   the maximum integer supported by \R on the machine, which is determined by
 #'   [set.seed()]. Only one seed is needed even when multiple threads are used
-#'   with `nthreads`. Each thread is given a separate seed to produce a
-#'   non-overlapping but reproducible sequence of random numbers. The
-#'   Xoshiro256+ pseudo-random number generator is used internally to work with
-#'   OpenMP.
+#'   with `nthreads`. Each thread jumps ahead from the seed to a separate,
+#'   non-overlapping sequence of random numbers. Results are reproducible for
+#'   the same `seed` and `nthreads`, but can differ when the number of threads
+#'   changes or when OpenMP is not available. The Xoshiro256++ pseudo-random
+#'   number generator is used internally to work with OpenMP.
 #' @param an A single numeric representing the scaling factor for adjusted
 #'   empirical likelihood calibration. It only applies to [elt()] when
-#'   `calibrate` is set to `"ael"`. Defaults to `NULL`.
+#'   `calibrate` is set to `"ael"`. Defaults to `NULL`, in which case
+#'   `log(n) / 2` is used, where \eqn{n} is the number of observations.
 #' @param b A single integer for the number of bootstrap replicates. It only
 #'   applies to [elt()] when `calibrate` is set to `"boot"`. Defaults to
 #'   `10000`.

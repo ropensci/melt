@@ -61,7 +61,7 @@ ratio is defined by
   \max_{p_i}\left\{\prod_{i = 1}^n np_i :
   \sum_{i = 1}^n p_i g(X_i, \theta) = 0, p_i \geq 0, \sum_{i = 1}^n p_i = 1
   \right\}.}
-\code{\link[=el_mean]{el_mean()}} computes the empirical log-likelihood ratio statistic
+\code{\link[=el_eval]{el_eval()}} computes the empirical log-likelihood ratio statistic
 \eqn{-2\log R(\theta)} with the \eqn{n} by \eqn{p} numeric matrix \code{g},
 whose \eqn{i}th row is \eqn{g(X_i, \theta)}. Since the estimating function
 can be arbitrary, \code{\link[=el_eval]{el_eval()}} does not return an object of class

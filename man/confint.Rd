@@ -16,14 +16,17 @@
 
 \item{parm}{A specification of which parameters are to be given confidence
 intervals, either a vector of numbers or a vector of names. If missing, all
-parameters are considered.}
+parameters are considered. Not used for \linkS4class{ELMT}, where
+intervals are given for all hypotheses.}
 
 \item{level}{A single numeric for the confidence level required. Defaults to
-\code{0.95}.}
+\code{0.95}. Not used for \linkS4class{ELMT}, where the level is set by \code{alpha}
+in \code{\link[=elmt]{elmt()}}.}
 
 \item{cv}{A single numeric for the critical value for calibration of
 empirical likelihood ratio statistic. Defaults to \code{NULL} and set to
-\code{qchisq(level, 1L)}. If non-\code{NULL}, \code{level} is ignored.}
+\code{qchisq(level, 1L)}, or to the multiplicity adjusted critical value in
+\code{object} for \linkS4class{ELMT}. If non-\code{NULL}, \code{level} is ignored.}
 
 \item{control}{An object of class \linkS4class{ControlEL} constructed by
 \code{\link[=el_control]{el_control()}}. Defaults to \code{NULL} and inherits the \code{control} slot in

@@ -58,21 +58,23 @@ threads. For better performance, it is generally recommended in most
 platforms to limit the number of threads to the number of physical cores.
 Note that it applies to the following functions that involve multiple
 evaluations or optimizations: \code{\link[=confint]{confint()}}, \code{\link[=confreg]{confreg()}}, \code{\link[=el_lm]{el_lm()}},
-\code{\link[=el_glm]{el_glm()}}, \code{\link[=eld]{eld()}}, and \code{\link[=elt]{elt()}}.}
+\code{\link[=el_glm]{el_glm()}}, and \code{\link[=elt]{elt()}}.}
 
 \item{seed}{A single integer for the seed for random number generation. It
 only applies to \code{\link[=elt]{elt()}} when \code{calibrate} is set to \code{"boot"}. Defaults to
 \code{NULL}. In this case, a seed is set to a random integer generated from 1 to
 the maximum integer supported by \R on the machine, which is determined by
 \code{\link[=set.seed]{set.seed()}}. Only one seed is needed even when multiple threads are used
-with \code{nthreads}. Each thread is given a separate seed to produce a
-non-overlapping but reproducible sequence of random numbers. The
-Xoshiro256+ pseudo-random number generator is used internally to work with
-OpenMP.}
+with \code{nthreads}. Each thread jumps ahead from the seed to a separate,
+non-overlapping sequence of random numbers. Results are reproducible for
+the same \code{seed} and \code{nthreads}, but can differ when the number of threads
+changes or when OpenMP is not available. The Xoshiro256++ pseudo-random
+number generator is used internally to work with OpenMP.}
 
 \item{an}{A single numeric representing the scaling factor for adjusted
 empirical likelihood calibration. It only applies to \code{\link[=elt]{elt()}} when
-\code{calibrate} is set to \code{"ael"}. Defaults to \code{NULL}.}
+\code{calibrate} is set to \code{"ael"}. Defaults to \code{NULL}, in which case
+\code{log(n) / 2} is used, where \eqn{n} is the number of observations.}
 
 \item{b}{A single integer for the number of bootstrap replicates. It only
 applies to \code{\link[=elt]{elt()}} when \code{calibrate} is set to \code{"boot"}. Defaults to

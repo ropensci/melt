@@ -835,7 +835,7 @@ el_control(maxit = 200L, maxit_l = 25L, tol = 1e-06, tol_l = 1e-06,
 Specifically, \code{nthreads} specifies the number of threads for parallel
 computation via \pkg{OpenMP} (if available). By default, it is set to half the
 available threads and affects the following functions: \fct{confint},
-\fct{confreg}, \fct{el\_lm}, \fct{el\_glm}, \fct{eld}, and \fct{elt}. For better
+\fct{confreg}, \fct{el\_lm}, \fct{el\_glm}, and \fct{elt}. For better
 performance, it is generally recommended in most platforms to limit the number
 of threads to the number of physical cores. The argument \code{seed} sets the
 seed for random number generation. It defaults to a random integer generated

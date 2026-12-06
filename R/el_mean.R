@@ -64,7 +64,7 @@ el_mean <- function(x,
   assert_numeric(x, finite = TRUE)
   storage.mode(x) <- "double"
   stopifnot(
-    "`x` must must have larger number of rows than columns." =
+    "`x` must have larger number of rows than columns." =
       nrow(x) > ncol(x),
     "`x` must have full column rank." = get_rank(x) == ncol(x)
   )

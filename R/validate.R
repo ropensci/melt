@@ -327,7 +327,7 @@ validate_lhses.matrix <- function(lhs, p, pnames) {
 #' @noRd
 validate_optim <- function(optim) {
   stopifnot(
-    "NaN/Inf occured during the computation." =
+    "NaN/Inf occurred during the computation." =
       test_numeric(optim$lambda,
         finite = TRUE, any.missing = FALSE, all.missing = FALSE,
         typed.missing = TRUE

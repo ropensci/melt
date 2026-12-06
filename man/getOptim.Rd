@@ -32,6 +32,8 @@ A list with the following optimization results:
 \item \code{lambda} A numeric vector of the Lagrange multipliers.
 \item \code{iterations} A single integer for the number of iterations performed.
 \item \code{convergence} A single logical for the convergence status.
+\item \code{cstr} A single logical for whether constrained EL optimization is
+performed or not.
 }
 }
 \description{

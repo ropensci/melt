@@ -76,7 +76,7 @@
 #'   [el_glm()] first computes the parameter estimates by calling [glm.fit()]
 #'   (with `...` if any) with the `model.frame` and `model.matrix` obtained from
 #'   the `formula`. Note that the maximum empirical likelihood estimator is the
-#'   same as the the quasi-maximum likelihood estimator in our model. Next, it
+#'   same as the quasi-maximum likelihood estimator in our model. Next, it
 #'   tests hypotheses based on asymptotic chi-square distributions of the
 #'   empirical likelihood ratio statistics. Included in the tests are overall
 #'   test with

@@ -74,7 +74,7 @@ available: \code{"ael"} (adjusted empirical likelihood calibration), \code{"boot
 (\eqn{F} calibration). When \code{lhs} is not \code{NULL}, only \code{"chisq"} is
 available. \code{"f"} is applicable only to the mean parameter. The \code{an} slot in
 \code{control} applies specifically to \code{"ael"}, while the \code{nthreads}, \code{seed},
-and \code{B} slots apply to \code{"boot"}.
+and \code{b} slots apply to \code{"boot"}.
 }
 \examples{
 ## Adjusted empirical likelihood calibration

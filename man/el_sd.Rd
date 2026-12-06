@@ -29,8 +29,9 @@ An object of class \linkS4class{SD}.
 Computes empirical likelihood for the standard deviation.
 }
 \details{
-Let \eqn{X_i} be independent and identically random variable from an
-unknown distribution \eqn{P} for \eqn{i = 1, \dots, n}. We assume that
+Let \eqn{X_i} be independent and identically distributed random
+variables from an unknown distribution \eqn{P} for
+\eqn{i = 1, \dots, n}. We assume that
 \eqn{{\textrm{E}[X_i]} = {\mu_0}} is known and that \eqn{P} has a variance
 \eqn{\sigma_0^2}. Given a value of \eqn{\sigma}, the
 (profile) empirical likelihood ratio is defined by

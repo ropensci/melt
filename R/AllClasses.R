@@ -232,6 +232,8 @@ setOldClass("terms")
 #'   problem corresponding to `par`.
 #'   * `iterations` A single integer for the number of iterations performed.
 #'   * `convergence` A single logical for the convergence status.
+#'   * `cstr` A single logical for whether constrained EL optimization is
+#'   performed or not.
 #' @slot logp A numeric vector of the log probabilities of the (constrained)
 #'   empirical likelihood.
 #' @slot logl A single numeric of the (constrained) empirical log-likelihood.
@@ -287,8 +289,6 @@ setOldClass("family")
 #'   each parameter.
 #'   * `convergence` A logical vector for the convergence status of each
 #'   parameter.
-#'   * `cstr` A single logical for whether constrained EL optimization is
-#'   performed or not.
 #' @slot call A matched call.
 #' @slot terms A [`terms`] object used.
 #' @slot misc A list of various outputs obtained from the model fitting process.
@@ -300,6 +300,8 @@ setOldClass("family")
 #'   problem corresponding to `par`.
 #'   * `iterations` A single integer for the number of iterations performed.
 #'   * `convergence` A single logical for the convergence status.
+#'   * `cstr` A single logical for whether constrained EL optimization is
+#'   performed or not.
 #' @slot logp A numeric vector of the log probabilities of the (constrained)
 #'   empirical likelihood.
 #' @slot logl A single numeric of the (constrained) empirical log-likelihood.
@@ -467,8 +469,6 @@ setClass("ELT",
 #'   each parameter.
 #'   * `convergence` A logical vector for the convergence status of each
 #'   parameter.
-#'   * `cstr` A single logical for whether constrained EL optimization is
-#'   performed or not.
 #' @slot call A matched call.
 #' @slot terms A [`terms`] object used.
 #' @slot misc A list of various outputs obtained from the model fitting process.
@@ -480,6 +480,8 @@ setClass("ELT",
 #'   problem corresponding to `par`.
 #'   * `iterations` A single integer for the number of iterations performed.
 #'   * `convergence` A single logical for the convergence status.
+#'   * `cstr` A single logical for whether constrained EL optimization is
+#'   performed or not.
 #' @slot logp A numeric vector of the log probabilities of the (constrained)
 #'   empirical likelihood.
 #' @slot logl A single numeric of the (constrained) empirical log-likelihood.
@@ -585,8 +587,18 @@ setClass("SummaryEL", slots = c(
 #'
 #' S4 class for a summary of \linkS4class{ELMT} objects.
 #'
-#' @slot aliased A named logical vector showing if the original coefficients are
-#'   aliased.
+#' @slot estimates A list of numeric vectors of the estimates of the linear
+#'   hypotheses.
+#' @slot statistic A numeric vector of minus twice the (constrained) empirical
+#'   log-likelihood ratios with asymptotic chi-square distributions.
+#' @slot df An integer vector of the marginal degrees of freedom of the
+#'   statistic.
+#' @slot pval A numeric vector for the multiplicity adjusted \eqn{p}-values.
+#' @slot cv A single numeric for the multiplicity adjusted critical value.
+#' @slot rhs A numeric vector for the right-hand sides of the hypotheses.
+#' @slot lhs A numeric matrix for the left-hand side of the hypotheses.
+#' @slot alpha A single numeric for the overall significance level.
+#' @slot calibrate A single character for the calibration method used.
 #' @aliases SummaryELMT
 #' @examples
 #' showClass("SummaryELMT")

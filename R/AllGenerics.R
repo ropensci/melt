@@ -43,12 +43,15 @@ setGeneric("coef", function(object, ...) standardGeneric("coef"))
 #'   \linkS4class{ELMT}.
 #' @param parm A specification of which parameters are to be given confidence
 #'   intervals, either a vector of numbers or a vector of names. If missing, all
-#'   parameters are considered.
+#'   parameters are considered. Not used for \linkS4class{ELMT}, where
+#'   intervals are given for all hypotheses.
 #' @param level A single numeric for the confidence level required. Defaults to
-#'   `0.95`.
+#'   `0.95`. Not used for \linkS4class{ELMT}, where the level is set by `alpha`
+#'   in [elmt()].
 #' @param cv A single numeric for the critical value for calibration of
 #'   empirical likelihood ratio statistic. Defaults to `NULL` and set to
-#'   `qchisq(level, 1L)`. If non-`NULL`, `level` is ignored.
+#'   `qchisq(level, 1L)`, or to the multiplicity adjusted critical value in
+#'   `object` for \linkS4class{ELMT}. If non-`NULL`, `level` is ignored.
 #' @param control An object of class \linkS4class{ControlEL} constructed by
 #'   [el_control()]. Defaults to `NULL` and inherits the `control` slot in
 #'   `object`.
@@ -324,7 +327,7 @@ setGeneric("elmt", function(object,
 #'   (\eqn{F} calibration). When `lhs` is not `NULL`, only `"chisq"` is
 #'   available. `"f"` is applicable only to the mean parameter. The `an` slot in
 #'   `control` applies specifically to `"ael"`, while the `nthreads`, `seed`,
-#'   and `B` slots apply to `"boot"`.
+#'   and `b` slots apply to `"boot"`.
 #' @return An object of class of \linkS4class{ELT}. If `lhs` is non-`NULL`, the
 #'   `optim` slot corresponds to that of \linkS4class{CEL}. Otherwise, it
 #'   corresponds to that of \linkS4class{EL}.
@@ -417,6 +420,8 @@ setGeneric("getDF", function(object) standardGeneric("getDF"))
 #'   * `lambda` A numeric vector of the Lagrange multipliers.
 #'   * `iterations` A single integer for the number of iterations performed.
 #'   * `convergence` A single logical for the convergence status.
+#'   * `cstr` A single logical for whether constrained EL optimization is
+#'   performed or not.
 #' @seealso \linkS4class{EL}, \linkS4class{ELT}, [sigTests()]
 #' @usage NULL
 #' @examples

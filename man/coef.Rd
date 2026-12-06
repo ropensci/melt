@@ -34,9 +34,8 @@ Extracts the maximum empirical likelihood estimates from a model.
 \item \code{coef(EL)}: Extracts the numeric vector of the maximum empirical
 likelihood estimates.
 
-\item \code{coef(ELMT)}: Extracts the list of numeric vectors of the maximum
-empirical likelihood estimates. Each element of the list corresponds to a
-distinct hypothesis.
+\item \code{coef(ELMT)}: Extracts the numeric vector of the maximum empirical
+likelihood estimates.
 
 \item \code{coef(SummaryEL)}: Extracts the numeric vector of the maximum empirical
 likelihood estimates.
