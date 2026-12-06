@@ -225,19 +225,11 @@ CEL::CEL(const std::string method,
       // propose new function value
       nllr = PseudoLog::sum(Eigen::VectorXd::Ones(n) + g_tmp * l_tmp, wt);
     }
-    if (nllr >= f0)
+    if (!(nllr < f0))
     {
       nllr = f0;
       ++iter;
       break;
-    }
-    else if (std::isnan(nllr))
-    {
-      // return initial values
-      par = proj(lhs, par0) + svd_solve(lhs, rhs);
-      Eigen::MatrixXd g = g_fn(x, par);
-      l = EL(g, maxit_l, tol_l, th, wt).l;
-      nllr = PseudoLog::sum(Eigen::VectorXd::Ones(n) + g * l, wt);
     }
     // update
     const double s = (par - par_tmp).norm();

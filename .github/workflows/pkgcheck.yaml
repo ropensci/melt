@@ -1,5 +1,7 @@
 name: pkgcheck
 
+permissions: read-all
+
 # This will cancel running jobs once a new run is triggered
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref }}

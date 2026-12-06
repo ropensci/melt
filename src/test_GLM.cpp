@@ -65,7 +65,7 @@ Rcpp::List test_GLM(const std::string method,
   // significance tests
   std::vector<double> chisq_val(p);
   std::vector<int> par_iter(p);
-  std::vector<bool> par_conv(p);
+  std::vector<int> par_conv(p);
   const double test_th = set_threshold(1, th);
   #ifdef _OPENMP
   #pragma omp parallel for num_threads(nthreads)
@@ -85,7 +85,8 @@ Rcpp::List test_GLM(const std::string method,
       Rcpp::Named("sig_tests") = Rcpp::List::create(
           Rcpp::Named("statistic") = chisq_val,
           Rcpp::Named("iterations") = par_iter,
-          Rcpp::Named("convergence") = par_conv),
+          Rcpp::Named("convergence") =
+              Rcpp::LogicalVector(par_conv.begin(), par_conv.end())),
       Rcpp::Named("optim") = Rcpp::List::create(
           Rcpp::Named("par") = par,
           Rcpp::Named("lambda") = l,
