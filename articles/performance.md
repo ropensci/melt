@@ -1,7 +1,7 @@
 # Performance
 
-All the tests were done on an Arch Linux x86_64 machine with an Intel(R)
-Core(TM) i7 CPU (1.90GHz).
+The timings below are computed when this vignette is built, so they
+depend on the machine that builds it.
 
 ## Empirical likelihood computation
 
@@ -42,31 +42,22 @@ Below are the results:
 
 result
 #> Unit: microseconds
-#>  expr       min          lq        mean      median          uq        max
-#>  n1e2   243.216    272.7395    346.3666    316.9010    382.8700   1020.512
-#>  n1e3   626.891    727.2320   2058.4049    820.4925    911.1335 121224.108
-#>  n1e4  5486.982   6428.1000   7373.6421   7306.3145   7822.6550  11999.623
-#>  n1e5 98906.818 190376.2640 226715.1472 222818.8480 285353.3145 420111.776
+#>  expr        min          lq       mean      median          uq        max
+#>  n1e2    281.916    327.7085    380.442    368.8400    435.0465    555.842
+#>  n1e3    747.106    882.6835   2038.711    939.8825   1039.6230 105779.068
+#>  n1e4   6909.961   8283.6295   9533.251   9772.2215  10254.4410  14041.756
+#>  n1e5 154446.251 214678.8490 251976.555 241902.4505 306264.0760 428212.557
 #>  neval cld
 #>    100  a 
 #>    100  a 
 #>    100  a 
 #>    100   b
 autoplot(result)
-#> Warning: `aes_string()` was deprecated in ggplot2 3.0.0.
-#> ℹ Please use tidy evaluation idioms with `aes()`.
-#> ℹ See also `vignette("ggplot2-in-packages")` for more information.
-#> ℹ The deprecated feature was likely used in the microbenchmark package.
-#>   Please report the issue at
-#>   <https://github.com/joshuaulrich/microbenchmark/issues/>.
-#> This warning is displayed once per session.
-#> Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
-#> generated.
 ```
 
 ![](performance_files/figure-html/unnamed-chunk-4-1.png)
 
-## Increasing the number of parameters 
+## Increasing the number of parameters
 
 This time we fix the number of observations at $`n = 1000`$, and
 evaluate empirical likelihood at zero vectors of different sizes.
@@ -98,16 +89,16 @@ result2 <- microbenchmark(
 
 result2
 #> Unit: microseconds
-#>  expr       min        lq       mean     median          uq        max neval
-#>    p5   408.814   458.198   520.0574   499.4205    587.5075    660.812   100
-#>   p25  1322.596  1411.916  1627.1816  1484.5845   1566.4180   7271.121   100
-#>  p100  8363.061  9194.089 10438.7757 10082.7890  11167.7285  21092.812   100
-#>  p400 76170.768 85245.438 98729.4083 92212.6285 104701.6815 305661.782   100
-#>  cld
-#>  a  
-#>  a  
-#>   b 
-#>    c
+#>  expr        min         lq        mean      median          uq        max
+#>    p5    483.254    549.403    598.5689    588.7445    642.1275    831.054
+#>   p25   1601.608   1737.099   1838.5589   1789.6505   1858.2670   5873.648
+#>  p100  10391.604  11621.255  13144.1586  12759.5780  14220.2855  22983.987
+#>  p400 101156.605 114069.852 128495.8013 120238.8200 134881.4200 322111.427
+#>  neval cld
+#>    100 a  
+#>    100 a  
+#>    100  b 
+#>    100   c
 autoplot(result2)
 ```
 
