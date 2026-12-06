@@ -621,6 +621,15 @@ identity matrix.
 Then it would take a relatively small number of iterations for convergence,
 reducing the required number of inner layer updates of \({\lambda}\). The pseudo
 code is shown in Algorithm~\ref{alg:pgd}.
+Since version 1.12.0, \pkg{melt} modifies this procedure. Each update uses a
+Gauss--Newton approximation of the Hessian of \({l(\theta)}\), corrected by
+quasi-Newton updates, and a backtracking line search for the step size. The
+constraint is imposed gradually along a path from the MELE to \({\mathcal{H}}\),
+parameter values outside the domain of the model are rejected, and the
+iteration stops when the decrease of \({l(\theta)}\) predicted by the
+approximation is less than \({\epsilon}\). These changes let the minimization
+reach a local minimum reliably when the parameters are on different scales or
+the hypothesis is far from the MELE.
 
 Controlling the type 1 error rate is necessary when testing multiple hypotheses
 simultaneously. Recently there has been interest in multiplicity-adjusted test
@@ -1439,7 +1448,7 @@ summary(glht_glm)
 @
 %
 For the hypothesis \code{Seed} vs. \code{None}, the adjusted \({p}\)~values are
-\({0.00165}\) for \fct{elmt} and \({0.00574}\) for \fct{glht}. Both procedures
+\({0.00442}\) for \fct{elmt} and \({0.00574}\) for \fct{glht}. Both procedures
 reject this hypothesis at the overall level of \({0.05}\) and conclude that only
 the seed treatment is significantly different from the control. Since each
 hypothesis conforms to a linear combination of the parameters, \fct{confint} can

@@ -1,12 +1,14 @@
-# melt 1.11.5
+# melt 1.12.0
 ## BUG FIXES
 * Compiler warnings about deprecated singular value decomposition options in 'Eigen' 5.0.x (RcppEigen 0.5.0.1 or later) are fixed. Earlier versions of 'Eigen' are still supported.
+
+* Constrained empirical likelihood optimization, used by the significance tests of `el_lm()` and `el_glm()`, `elt()` with `lhs`, `elmt()`, `confint()`, and `confreg()`, could stop far from the minimum, which made test statistics too large and confidence intervals too narrow. It now uses projected Gauss-Newton steps with a line search, so these results change for many models.
 
 * Constrained optimization for `el_glm()` fits with the `quasipoisson` family used incorrect gradients for all links (and an incorrect mean for the `"sqrt"` link). Significance tests, `elt()` with `lhs`, `confint()`, `confreg()`, and `elmt()` now give different results for these models; the tests for the coefficients agree with the `poisson` family.
 
 * Bootstrap calibration in `elt()` now resamples the weights together with the observations for weighted fits, and uses the correct null transformation for the `"sqrt"` link of `poisson` and `quasipoisson` families. Bootstrap critical values change for these models.
 
-* `elt()` with `lhs = NULL` on a `quasipoisson` fit no longer includes the dispersion parameter in `rhs`.
+* `elt()` with `lhs = NULL` on a `quasipoisson` fit no longer includes the dispersion parameter in `rhs`. With chi-square calibration, it now profiles out the dispersion parameter and uses the number of coefficients as the degrees of freedom, as `lhs = diag(p)` does. Before, the dispersion was fixed at its estimate, which inflated the statistic.
 
 * Constrained optimization no longer returns `NaN` or the initial value when a step produces a `NaN` objective; it stops at the last valid iterate.
 
@@ -54,6 +56,8 @@
 * Documentation has been corrected where it contradicted the code, including the description of `seed` and `nthreads` in `el_control()`.
 
 * Tests, examples, and vignettes use at most two threads.
+
+* `step` in `el_control()` sets the step size of the projected gradient step, which the constrained optimization uses only when the Gauss-Newton step is not available.
 
 
 # melt 1.11.4

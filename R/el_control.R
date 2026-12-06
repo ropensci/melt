@@ -10,9 +10,10 @@
 #'   minimization. Defaults to `1e-06`.
 #' @param tol_l A single numeric for the relative convergence tolerance for the
 #'   evaluation. Defaults to `1e-06`.
-#' @param step A single numeric for the step size for projected gradient descent
-#'   method. Defaults to `NULL` and sets the step size to the reciprocal of the
-#'   sample size.
+#' @param step A single numeric for the step size of the projected gradient step,
+#'   which the constrained minimization uses when the Gauss-Newton step is not
+#'   available. Defaults to `NULL` and sets the step size to the reciprocal of
+#'   the sample size.
 #' @param th A single numeric for the threshold for the negative empirical
 #'   log-likelihood ratio. The iteration stops if the value exceeds the
 #'   threshold. Defaults to `NULL` and sets the threshold to `200 * d`, where

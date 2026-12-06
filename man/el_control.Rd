@@ -33,9 +33,10 @@ minimization. Defaults to \code{1e-06}.}
 \item{tol_l}{A single numeric for the relative convergence tolerance for the
 evaluation. Defaults to \code{1e-06}.}
 
-\item{step}{A single numeric for the step size for projected gradient descent
-method. Defaults to \code{NULL} and sets the step size to the reciprocal of the
-sample size.}
+\item{step}{A single numeric for the step size of the projected gradient step,
+which the constrained minimization uses when the Gauss-Newton step is not
+available. Defaults to \code{NULL} and sets the step size to the reciprocal of
+the sample size.}
 
 \item{th}{A single numeric for the threshold for the negative empirical
 log-likelihood ratio. The iteration stops if the value exceeds the

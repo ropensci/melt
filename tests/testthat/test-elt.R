@@ -160,7 +160,11 @@ test_that("`QGLM` class.", {
   expect_s4_class(out2, "ELT")
   expect_s4_class(out3, "ELT")
   expect_length(out@rhs, 3L)
-  expect_false(getOptim(out)$cstr)
+  expect_true(getOptim(out)$cstr)
+  out4 <- elt(fit, rhs = c(1.5, -0.01, 0.05))
+  out5 <- elt(fit, rhs = c(1.5, -0.01, 0.05), lhs = diag(3L))
+  expect_identical(getDF(out4), 3L)
+  expect_equal(chisq(out4), chisq(out5))
 })
 
 test_that("`calibrate` is case-insensitive.", {

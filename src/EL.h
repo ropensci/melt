@@ -105,7 +105,7 @@ public:
 
 private:
   // members
-  double gamma;        // step size
+  const double gamma;  // step size of the projected gradient fallback
   const int n;         // sample size
   const bool weighted; // weighted?
   // estimating function

@@ -19,15 +19,17 @@ optimization with respect to \eqn{\lambda}.}
 
 \item{\code{tol}}{A single numeric for the convergence tolerance denoted by
 \eqn{\epsilon}. The iteration stops when
-\deqn{\|P \nabla l(\theta^{(k)})\| < \epsilon.}}
+\deqn{-\nabla l(\theta^{(k)})^\top \Delta^{(k)} < \epsilon,}
+where \eqn{\Delta^{(k)}} is the search direction described in
+\linkS4class{CEL}.}
 
 \item{\code{tol_l}}{A single numeric for the relative convergence tolerance denoted
 by \eqn{\delta}. The iteration stops when
 \deqn{\|\lambda^{(k)} - \lambda^{(k - 1)}\| <
   \delta\|\lambda^{(k - 1)}\| + \delta^2.}}
 
-\item{\code{step}}{A single numeric for the step size \eqn{\gamma} for the projected
-gradient descent method.}
+\item{\code{step}}{A single numeric for the step size \eqn{\gamma} of the projected
+gradient step, which is used when the Gauss-Newton step is not available.}
 
 \item{\code{th}}{A single numeric for the threshold for the negative empirical
 log-likelihood ratio.}

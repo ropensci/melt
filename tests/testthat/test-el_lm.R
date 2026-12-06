@@ -113,7 +113,7 @@ test_that("`conv()`, `formula()`, and `nobs()` methods.", {
   )
   fit2 <- el_lm(mpg ~ disp + hp,
     data = mtcars,
-    control = el_control(step = .Machine$double.eps, th = 1e+10)
+    control = el_control(maxit = 1L, th = 1e+10)
   )
   expect_true(conv(fit))
   expect_false(conv(fit2))
@@ -146,4 +146,14 @@ test_that("All row and column names are preserved.", {
   expect_true(all(colnames(getData(wfit)[, -c(1L, 2L)]) %in% column_names))
   expect_true(all(names(coef(wfit)) %in% column_names))
   expect_true(all(rownames(confint(wfit)) %in% column_names))
+})
+
+test_that("Significance tests far from the estimates are minimized.", {
+  fit <- el_lm(mpg ~ disp + hp + wt, data = mtcars)
+  st <- sigTests(fit)
+  expect_true(all(st$convergence))
+  out <- elt(fit, lhs = c(1, 0, 0, 0))
+  expect_equal(unname(st$statistic[1L]), chisq(out))
+  expect_constrained_min(fit, out)
+  expect_lte(chisq(out), el_statistic(fit, refit_par(fit, 1L)))
 })

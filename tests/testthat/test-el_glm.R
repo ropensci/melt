@@ -157,3 +157,20 @@ test_that("`print()` method.", {
   expect_output(print(out4))
   expect_output(print(out3, signif.legend = FALSE))
 })
+
+test_that("Constrained minimization reaches the minimum.", {
+  fit <- el_glm(visit ~ log(mass) + fruit + foliage + var + trt,
+    family = quasipoisson("log"), data = thiamethoxam,
+    control = el_control(maxit = 100L, tol = 1e-08, nthreads = 1L)
+  )
+  st <- sigTests(fit)
+  expect_true(all(st$convergence))
+  out <- elt(fit, lhs = "fruit")
+  expect_equal(unname(st$statistic[3L]), chisq(out))
+  expect_constrained_min(fit, out)
+  expect_lte(chisq(out), el_statistic(fit, refit_par(fit, 3L)))
+  fit2 <- el_glm(am ~ wt + hp, family = binomial, data = mtcars)
+  out2 <- elt(fit2, lhs = c(0, 1, 0))
+  expect_constrained_min(fit2, out2)
+  expect_lte(chisq(out2), el_statistic(fit2, refit_par(fit2, 2L)))
+})

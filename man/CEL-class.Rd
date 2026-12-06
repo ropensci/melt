@@ -26,14 +26,21 @@ evaluation step as described in \linkS4class{EL}. Further, depending on the
 form of \eqn{g(X_i, \theta)} and the constraint, the optimization problem
 can be nonconvex and have multiple local minima. For this reason, the
 package \pkg{melt} only considers linear hypotheses and performs local
-minimization of \eqn{l(\theta)} using projected gradient descent method.
-With the orthogonal projection matrix \eqn{P} and a step size \eqn{\gamma},
-the algorithm updates \eqn{\theta} as
-\deqn{\theta^{(k + 1)} \leftarrow \theta^{(k)} -
-  \gamma P \nabla l(\theta^{(k)}),}
+minimization of \eqn{l(\theta)} with projected Gauss-Newton steps. With a
+matrix \eqn{Z} whose columns form an orthonormal basis of the null space
+of the constraint, the algorithm updates \eqn{\theta} as
+\deqn{\theta^{(k + 1)} \leftarrow \theta^{(k)} + \alpha_k \Delta^{(k)},
+  \quad \Delta^{(k)} = -Z \left(Z^\top H_k Z\right)^{-1} Z^\top
+  \nabla l(\theta^{(k)}),}
 where \eqn{\nabla l(\theta^{(k)})} denotes the gradient of \eqn{l} at
-\eqn{\theta^{(k)}}. The first order optimality condition is
-\eqn{P \nabla l(\theta) = 0}, which is used as the stopping criterion.
+\eqn{\theta^{(k)}}, \eqn{H_k} is a Gauss-Newton approximation of the
+Hessian corrected by quasi-Newton updates, and the step size
+\eqn{\alpha_k} is chosen by a backtracking line search. The constraint
+is imposed gradually along a path from the maximum empirical likelihood
+estimate, and parameter values outside the domain of the model are not
+accepted. When the Gauss-Newton step is not available, the projected
+gradient step \eqn{-\gamma P \nabla l(\theta^{(k)})} with the orthogonal
+projection matrix \eqn{P} and a step size \eqn{\gamma} is used instead.
 }
 \section{Slots}{
 

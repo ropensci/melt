@@ -123,7 +123,9 @@ setMethod("elt", "QGLM", function(object,
   th <- control@th
   an <- control@an
   w <- getWeights(object)
-  if (is.null(lhs)) {
+  # With chi-square calibration, `lhs = NULL` is tested as `lhs = diag(p)` below
+  # so that the dispersion parameter is profiled out
+  if (is.null(lhs) && calibrate != "chisq") {
     stopifnot(
       "F calibration is applicable only to the mean." = (calibrate != "f")
     )

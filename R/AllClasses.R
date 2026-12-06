@@ -8,13 +8,15 @@
 #'   optimization with respect to \eqn{\lambda}.
 #' @slot tol A single numeric for the convergence tolerance denoted by
 #'   \eqn{\epsilon}. The iteration stops when
-#'   \deqn{\|P \nabla l(\theta^{(k)})\| < \epsilon.}
+#'   \deqn{-\nabla l(\theta^{(k)})^\top \Delta^{(k)} < \epsilon,}
+#'   where \eqn{\Delta^{(k)}} is the search direction described in
+#'   \linkS4class{CEL}.
 #' @slot tol_l A single numeric for the relative convergence tolerance denoted
 #'   by \eqn{\delta}. The iteration stops when
 #'   \deqn{\|\lambda^{(k)} - \lambda^{(k - 1)}\| <
 #'   \delta\|\lambda^{(k - 1)}\| + \delta^2.}
-#' @slot step A single numeric for the step size \eqn{\gamma} for the projected
-#'   gradient descent method.
+#' @slot step A single numeric for the step size \eqn{\gamma} of the projected
+#'   gradient step, which is used when the Gauss-Newton step is not available.
 #' @slot th A single numeric for the threshold for the negative empirical
 #'   log-likelihood ratio.
 #' @slot verbose A single logical for whether to print a message on the
@@ -144,14 +146,21 @@ setClass("EL",
 #'   form of \eqn{g(X_i, \theta)} and the constraint, the optimization problem
 #'   can be nonconvex and have multiple local minima. For this reason, the
 #'   package \pkg{melt} only considers linear hypotheses and performs local
-#'   minimization of \eqn{l(\theta)} using projected gradient descent method.
-#'   With the orthogonal projection matrix \eqn{P} and a step size \eqn{\gamma},
-#'   the algorithm updates \eqn{\theta} as
-#'   \deqn{\theta^{(k + 1)} \leftarrow \theta^{(k)} -
-#'   \gamma P \nabla l(\theta^{(k)}),}
+#'   minimization of \eqn{l(\theta)} with projected Gauss-Newton steps. With a
+#'   matrix \eqn{Z} whose columns form an orthonormal basis of the null space
+#'   of the constraint, the algorithm updates \eqn{\theta} as
+#'   \deqn{\theta^{(k + 1)} \leftarrow \theta^{(k)} + \alpha_k \Delta^{(k)},
+#'   \quad \Delta^{(k)} = -Z \left(Z^\top H_k Z\right)^{-1} Z^\top
+#'   \nabla l(\theta^{(k)}),}
 #'   where \eqn{\nabla l(\theta^{(k)})} denotes the gradient of \eqn{l} at
-#'   \eqn{\theta^{(k)}}. The first order optimality condition is
-#'   \eqn{P \nabla l(\theta) = 0}, which is used as the stopping criterion.
+#'   \eqn{\theta^{(k)}}, \eqn{H_k} is a Gauss-Newton approximation of the
+#'   Hessian corrected by quasi-Newton updates, and the step size
+#'   \eqn{\alpha_k} is chosen by a backtracking line search. The constraint
+#'   is imposed gradually along a path from the maximum empirical likelihood
+#'   estimate, and parameter values outside the domain of the model are not
+#'   accepted. When the Gauss-Newton step is not available, the projected
+#'   gradient step \eqn{-\gamma P \nabla l(\theta^{(k)})} with the orthogonal
+#'   projection matrix \eqn{P} and a step size \eqn{\gamma} is used instead.
 #' @slot optim A list of the following optimization results:
 #'   * `par` A numeric vector of the solution to the constrained optimization
 #'   problem.
