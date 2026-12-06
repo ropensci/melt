@@ -186,7 +186,7 @@ summary(fit)
 #> 
 #> Parameter values under the null hypothesis:
 #> (Intercept)      breaks    tensionM    tensionH 
-#>   4.199e-13   0.000e+00   0.000e+00   0.000e+00 
+#>   4.206e-13   0.000e+00   0.000e+00   0.000e+00 
 #> 
 #> Lagrange multipliers:
 #> [1]  1.81250 -0.05261 -0.41072 -0.71437

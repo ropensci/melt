@@ -41,6 +41,10 @@ Useful links:
 
 **Maintainer**: Eunseop Kim <markean@pm.me> \[copyright holder\]
 
+Authors:
+
+- Eunseop Kim <markean@pm.me> \[copyright holder\]
+
 Other contributors:
 
 - Steven MacEachern \[contributor, thesis advisor\]
