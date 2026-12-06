@@ -1,3 +1,4 @@
+.DS_Store
 .Rproj.user
 .Rhistory
 .RData
@@ -16,3 +17,4 @@ renv.lock
 revdep
 /doc/
 /Meta/
+/tmp

@@ -33,6 +33,11 @@ Useful links:
 \author{
 \strong{Maintainer}: Eunseop Kim \email{markean@pm.me} [copyright holder]
 
+Authors:
+\itemize{
+  \item Eunseop Kim \email{markean@pm.me} [copyright holder]
+}
+
 Other contributors:
 \itemize{
   \item Steven MacEachern [contributor, thesis advisor]

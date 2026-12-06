@@ -26,7 +26,7 @@ where \eqn{\Delta^{(k)}} is the search direction described in
 \item{\code{tol_l}}{A single numeric for the relative convergence tolerance denoted
 by \eqn{\delta}. The iteration stops when
 \deqn{\|\lambda^{(k)} - \lambda^{(k - 1)}\| <
-  \delta\|\lambda^{(k - 1)}\| + \delta^2.}}
+\delta\|\lambda^{(k - 1)}\| + \delta^2.}}
 
 \item{\code{step}}{A single numeric for the step size \eqn{\gamma} of the projected
 gradient step, which is used when the Gauss-Newton step is not available.}

@@ -164,6 +164,7 @@ validate_lhs <- function(lhs, p, pnames) {
 #' @param pnames An optional character vector.
 #' @return A numeric matrix.
 #' @noRd
+#' @exportS3Method
 validate_lhs.character <- function(lhs, p, pnames) {
   if (is.null(pnames)) {
     pnames <- if (p == 1L) "par" else paste0("par", seq_len(p))
@@ -218,6 +219,7 @@ validate_lhs.character <- function(lhs, p, pnames) {
 #' @param p A single integer.
 #' @return A numeric matrix.
 #' @noRd
+#' @exportS3Method
 validate_lhs.matrix <- function(lhs, p, pnames) {
   assert_matrix(lhs,
     mode = "numeric", any.missing = FALSE, all.missing = FALSE, min.rows = 1L,
@@ -241,6 +243,7 @@ validate_lhs.matrix <- function(lhs, p, pnames) {
 #' @param pnames An optional character vector.
 #' @return A numeric matrix.
 #' @noRd
+#' @exportS3Method
 validate_lhs.numeric <- function(lhs, p, pnames) {
   assert_numeric(lhs,
     finite = TRUE, any.missing = FALSE, all.missing = FALSE, len = p,
@@ -275,6 +278,7 @@ validate_lhses <- function(lhs, p, pnames) {
 #' @param pnames An optional character vector.
 #' @return A numeric matrix.
 #' @noRd
+#' @exportS3Method
 validate_lhses.list <- function(lhs, p, pnames) {
   m <- length(lhs)
   stopifnot(
@@ -301,6 +305,7 @@ validate_lhses.list <- function(lhs, p, pnames) {
 #' @param pnames An optional character vector.
 #' @return A numeric matrix.
 #' @noRd
+#' @exportS3Method
 validate_lhses.matrix <- function(lhs, p, pnames) {
   assert_matrix(lhs,
     mode = "numeric", any.missing = FALSE, all.missing = FALSE, min.rows = 2L,
@@ -356,6 +361,7 @@ validate_rhs <- function(rhs, p) {
 #' @param p A single integer.
 #' @return A numeric vector.
 #' @noRd
+#' @exportS3Method
 validate_rhs.matrix <- function(rhs, p) {
   assert_matrix(rhs,
     mode = "numeric", any.missing = FALSE, all.missing = FALSE, nrows = p,
@@ -376,6 +382,7 @@ validate_rhs.matrix <- function(rhs, p) {
 #' @param p A single integer.
 #' @return A numeric vector.
 #' @noRd
+#' @exportS3Method
 validate_rhs.numeric <- function(rhs, p) {
   assert_numeric(rhs,
     finite = TRUE, any.missing = FALSE, all.missing = FALSE, len = p,
@@ -405,6 +412,7 @@ validate_rhses <- function(rhs, p) {
 #' @param p A single integer.
 #' @return A numeric vector.
 #' @noRd
+#' @exportS3Method
 validate_rhses.list <- function(rhs, p) {
   m <- length(rhs)
   stopifnot(
@@ -431,6 +439,7 @@ validate_rhses.list <- function(rhs, p) {
 #' @param p A single integer.
 #' @return A numeric vector.
 #' @noRd
+#' @exportS3Method
 validate_rhses.matrix <- function(rhs, p) {
   assert_matrix(rhs,
     mode = "numeric", any.missing = FALSE, all.missing = FALSE, min.rows = 1L,
@@ -453,6 +462,7 @@ validate_rhses.matrix <- function(rhs, p) {
 #' @param p A single integer.
 #' @return A numeric vector.
 #' @noRd
+#' @exportS3Method
 validate_rhses.numeric <- function(rhs, p) {
   assert_numeric(rhs,
     finite = TRUE, any.missing = FALSE, all.missing = FALSE,

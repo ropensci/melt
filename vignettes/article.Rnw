@@ -1032,8 +1032,9 @@ evaluation applies to the test and the convergence status if the model does not
 include an intercept. The \fct{conv} method can be used to extract the
 convergence status. It is designed to return a single logical, which can be
 helpful in a control flow where the convergence status decides the course of
-action. The large chi-square value above implies that the data do not support
-the hypothesis, regardless of the convergence. Note that failure to converge
+action. The chi-square value above, with a \({p}\)~value below \({0.05}\),
+implies that the data do not support the hypothesis, regardless of the
+convergence. Note that failure to converge
 does not necessarily indicate unreliable test results. Most commonly, the
 algorithm fails to converge if the additional constraint imposed by a hypothesis
 is incompatible with the convex hull constraint. The control parameters affect

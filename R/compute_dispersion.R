@@ -4,7 +4,7 @@
 #'
 #' @param object An object of class \linkS4class{QGLM}.
 #' @param par A numeric vector of the given parameter value.
-#' @details [compute_dispersion()] is called only when the `"boot"` option in
+#' @details `compute_dispersion()` is called only when the `"boot"` option in
 #'   the `calibrate` argument is selected. It adjusts the dispersion parameter
 #'   so that the null transformation can be applied to the data without
 #'   contradiction.
