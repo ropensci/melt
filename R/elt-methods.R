@@ -217,9 +217,9 @@ setMethod("elt", "SD", function(object,
     par <- h$r
     stopifnot(
       "F calibration is applicable only to the mean." = (calibrate != "f"),
-      "Parametr value must be a finite single numeric." =
+      "Parameter value must be a finite single numeric." =
         (isTRUE(is.numeric(par) && length(par) == 1L && is.finite(par))),
-      "Parametr value must be a positive single numeric." =
+      "Parameter value must be a positive single numeric." =
         (par >= .Machine$double.eps)
     )
     out <- compute_EL("sd", par, getData(object), maxit_l, tol_l, th, w)
@@ -258,9 +258,9 @@ setMethod("elt", "SD", function(object,
   )
   par <- solve(h$l, h$r)
   stopifnot(
-    "Parametr value must be a finite single numeric." =
+    "Parameter value must be a finite single numeric." =
       (isTRUE(is.numeric(par) && length(par) == 1L && is.finite(par))),
-    "Parametr value must be a positive single numeric." =
+    "Parameter value must be a positive single numeric." =
       (par >= .Machine$double.eps)
   )
   out <- compute_EL("sd", par, getData(object), maxit_l, tol_l, th, w)

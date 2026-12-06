@@ -1,7 +1,7 @@
 test_that("Invalid `object`.", {
   fit <- el_lm(mpg ~ hp, data = mtcars)
   fit@data <- matrix(NA_real_, nrow = 0L, ncol = 0L)
-  expect_error(eld(fit))
+  expect_error(eld(fit), "invalid `data`")
 })
 
 test_that("Invalid `control`.", {
@@ -39,6 +39,10 @@ test_that("`GLM` class.", {
   expect_error(eld(fit, control = list(maxit = 10)))
   expect_s4_class(eld(fit), "ELD")
   expect_s4_class(eld(wfit), "ELD")
+  ofit <- el_glm(height ~ weight,
+    family = gaussian, data = women, offset = weight
+  )
+  expect_s4_class(eld(ofit), "ELD")
 })
 
 test_that("`plot()` method.", {

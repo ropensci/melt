@@ -153,4 +153,5 @@ test_that("`print()` method.", {
   )
   out4 <- summary(fit4)
   expect_output(print(out4))
+  expect_output(print(out3, signif.legend = FALSE))
 })

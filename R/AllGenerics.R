@@ -713,6 +713,9 @@ setMethod("getControlEL", "ELMT", function(x) {
 setMethod("getControlEL", "ELT", function(x) {
   x@control
 })
+setMethod("getControlEL", "SummaryEL", function(x) {
+  x@control
+})
 setMethod("getControlEL", "SummaryELT", function(x) {
   x@control
 })

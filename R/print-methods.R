@@ -149,9 +149,9 @@ setMethod(
       ), "\n"
     )
     out <- c(
-      paste("Chisq:", format.default(chisq(x), digits = digits), ...),
+      paste("Chisq:", format.default(chisq(x), digits = digits, ...)),
       paste("df:", getDF(x)),
-      paste("Pr(>Chisq):", format.pval(pVal(x), digits = digits), ...)
+      paste("Pr(>Chisq):", format.pval(pVal(x), digits = digits, ...))
     )
     cat(strwrap(paste(out, collapse = ", ")), sep = "\n\n")
     cat(show_convergence(x), "\n\n")
@@ -253,7 +253,8 @@ setMethod(
       " link)", "\n",
       sep = ""
     )
-    cat("\nCall:\n", paste(deparse(x@call, ...), sep = "\n", collapse = "\n"),
+    cat("\nCall:\n",
+      paste(deparse_call(x@call, ...), sep = "\n", collapse = "\n"),
       "\n",
       sep = ""
     )
@@ -324,8 +325,11 @@ setMethod(
     } else {
       cat("\n\tEmpirical Likelihood\n")
     }
-    cat("\nModel:", getMethodEL(x), "\n")
-    cat("\nCall:\n", paste(deparse(x@call, ...), sep = "\n", collapse = "\n"),
+    if (isFALSE(is.na(getMethodEL(x)))) {
+      cat("\nModel:", getMethodEL(x), "\n")
+    }
+    cat("\nCall:\n",
+      paste(deparse_call(x@call, ...), sep = "\n", collapse = "\n"),
       "\n",
       sep = ""
     )
@@ -380,3 +384,9 @@ setMethod(
   }
 )
 setMethod("show", "SummaryLM", function(object) print(object))
+
+deparse_call <- function(call, ...) {
+  dots <- list(...)
+  dots <- dots[names(dots) %in% setdiff(names(formals(deparse)), "expr")]
+  do.call(deparse, c(list(call), dots), quote = TRUE)
+}

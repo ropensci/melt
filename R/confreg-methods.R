@@ -9,9 +9,9 @@ setMethod("confreg", "EL", function(object,
   npoints <- assert_int(npoints, lower = 1, coerce = TRUE)
   npar <- getNumPar(object)
   stopifnot(
+    "`confreg()` is not applicable to an empty model." = getDF(object) >= 1L,
     "`object` has no `data`. Fit the model with `keep_data == TRUE`." =
       isFALSE(is.null(getData(object))),
-    "`confreg()` is not applicable to an empty model." = getDF(object) >= 1L,
     "`confreg()` is not applicable to a model with one parameter." =
       npar >= if (is(object, "QGLM")) 3L else 2L
   )

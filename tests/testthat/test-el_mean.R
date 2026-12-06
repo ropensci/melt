@@ -66,7 +66,18 @@ test_that("`conv()` methods.", {
   expect_true(conv(fit))
   expect_false(conv(fit2))
   expect_output(print(fit2))
+  expect_output(print(summary(fit2)), "maximum iterations reached")
   expect_false(conv(fit3))
+  expect_output(print(summary(fit3)))
+})
+
+test_that("`print()` passes `...` to the formatters for `SummaryEL`.", {
+  out <- summary(el_mean(precip, par = 30))
+  lines <- capture.output(print(out, nsmall = 2))
+  expect_match(
+    lines, "^Chisq: [^ ]+, df: 1, Pr\\(>Chisq\\): [^ ]+$",
+    all = FALSE
+  )
 })
 
 test_that("Larger `tol_l` decreases iterations for convergence.", {

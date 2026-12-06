@@ -59,6 +59,7 @@ test_that("Conversion between `logl` and `loglr`.", {
 test_that("Empty model.", {
   fit <- el_lm(eruptions ~ 0, faithful)
   expect_output(print(summary(fit)))
+  expect_false(any(grepl("Model: NA", capture.output(print(summary(fit))))))
 })
 
 test_that("No intercept.", {
@@ -94,6 +95,9 @@ test_that("`print()` method.", {
   expect_output(print(wfit))
   wout <- summary(wfit)
   expect_output(print(wout))
+  expect_output(print(out, signif.legend = FALSE))
+  lines <- capture.output(print(out, width.cutoff = 20L))
+  expect_true(all(deparse(out@call, width.cutoff = 20L) %in% lines))
 })
 
 test_that("`verbose` == TRUE in `el_control()`.", {

@@ -12,7 +12,7 @@ setMethod("elmt", "EL", function(object,
     pnames <- names(getOptim(object)$par)
   }
   stopifnot(
-    "`elmt()` is not applicable to to an empty model." = getDF(object) >= 1L,
+    "`elmt()` is not applicable to an empty model." = getDF(object) >= 1L,
     "`elmt()` is not applicable to a model with one parameter." = p != 1L,
     "`object` has no `data`. Fit the model with `keep_data == TRUE`." =
       isFALSE(is.null(getData(object)))

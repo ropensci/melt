@@ -2,7 +2,9 @@
 setMethod("eld", "EL", function(object, control = NULL) {
   stopifnot(
     "`object` has no `data`. Fit the model with `keep_data == TRUE`." =
-      (isFALSE(is.null(getData(object))))
+      (isFALSE(is.null(getData(object)))),
+    "`object` has invalid `data`." =
+      isTRUE(NROW(getData(object)) == nobs(object))
   )
   if (is.null(control)) {
     control <- getControlEL(object)
@@ -39,7 +41,7 @@ setMethod("eld", "GLM", function(object, control = NULL) {
   offset <- object@misc$offset
   new("ELD", .Data = vapply(seq_len(n), function(i) {
     fit <- suppressWarnings(glm.fit(
-      x = x[-i, ], y = y[-i], weights = w[-i], offset = offset,
+      x = x[-i, ], y = y[-i], weights = w[-i], offset = offset[-i],
       family = object@family, control = glm_control, intercept = intercept,
       singular.ok = FALSE
     ))
