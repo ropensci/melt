@@ -7,10 +7,8 @@
 ^cran-comments\.md$
 ^ignore$
 ^data-raw$
-^CRAN-RELEASE$
 ^CRAN-SUBMISSION$
 ^\.github$
-^CONTRIBUTING\.md$
 ^codecov\.yml$
 ^codemeta\.json$
 ^_pkgdown\.yml$

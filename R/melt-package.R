@@ -6,16 +6,15 @@
 #' @importFrom checkmate assert_matrix
 #' @importFrom checkmate assert_number
 #' @importFrom checkmate assert_numeric
-#' @importFrom checkmate assert_string
 #' @importFrom checkmate test_numeric
 #' @importFrom Rcpp sourceCpp
 #' @useDynLib melt, .registration = TRUE
 ## usethis namespace: end
 #' @importFrom graphics points polygon plot.default text
-#' @importFrom methods getDataPart is new
+#' @importFrom methods getDataPart is new show
 #' @importFrom stats .getXlevels fitted gaussian glm.fit is.empty.model lm.fit
 #'   lm.wfit model.extract model.matrix model.offset model.response
-#'   model.weights naprint pchisq pf printCoefmat qchisq qf quantile setNames
+#'   model.weights naprint pchisq pf printCoefmat qchisq qf setNames
 #' @importFrom utils head tail
 #' @references
 #'   Kim E, MacEachern SN, Peruggia M (2023).

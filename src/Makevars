@@ -1,5 +1,5 @@
-## With Rcpp 0.11.0 and later, we no longer need to set PKG_LIBS as there is
-## no user-facing library. The include path to headers is already set by R.
+## OpenMP: the macro goes in both PKG_CXXFLAGS and PKG_LIBS
+## (Writing R Extensions, "OpenMP support").
 
 ## Eigen's internal OpenMP parallelism ignores `nthreads`; turn it off.
 PKG_CPPFLAGS = -DEIGEN_DONT_PARALLELIZE

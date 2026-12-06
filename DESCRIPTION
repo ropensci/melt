@@ -38,7 +38,7 @@ Suggests:
     carData,
     covr,
     dplyr,
-    ggplot2,
+    ggplot2 (>= 3.4.0),
     ggridges,
     knitr,
     MASS,
@@ -46,11 +46,10 @@ Suggests:
     multcomp,
     rmarkdown,
     spelling,
-    testthat (>= 3.0.0),
-    withr
+    testthat (>= 3.0.0)
 LinkingTo: 
     BH,
-    dqrng,
+    dqrng (>= 0.4.0),
     Rcpp,
     RcppEigen
 VignetteBuilder: 

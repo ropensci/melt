@@ -4,7 +4,6 @@
 #include "EL.h"
 #include <RcppEigen.h>
 #include <boost/random/uniform_int_distribution.hpp>
-#include <dqrng.h>
 #include <xoshiro.h>
 #ifdef _OPENMP
 #include <omp.h>
