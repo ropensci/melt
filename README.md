@@ -9,7 +9,6 @@
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![R-CMD-check](https://github.com/ropensci/melt/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/ropensci/melt/actions/workflows/R-CMD-check.yaml)
-[![pkgcheck](https://github.com/ropensci/melt/actions/workflows/pkgcheck.yaml/badge.svg)](https://github.com/ropensci/melt/actions/workflows/pkgcheck.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/ropensci/melt/branch/main/graph/badge.svg)](https://app.codecov.io/gh/ropensci/melt?branch=main)
 [![CRAN
@@ -35,9 +34,9 @@ testing procedures are provided in [Kim, MacEachern, and Peruggia
 a companion paper by [Kim, MacEachern, and Peruggia
 (2024)](https://doi.org/10.18637/jss.v108.i05). This work was supported
 by the U.S. National Science Foundation under Grants
-No. [SES-1921523](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1921523)
+No. [SES-1921523](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=1921523)
 and
-[DMS-2015552](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2015552).
+[DMS-2015552](https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2015552).
 
 ## Installation
 

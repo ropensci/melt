@@ -270,7 +270,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "774.372KB",
+  "fileSize": "774.189KB",
   "citation": [
     {
       "@type": "ScholarlyArticle",
@@ -313,7 +313,7 @@
     }
   ],
   "releaseNotes": "https://github.com/ropensci/melt/blob/master/NEWS.md",
-  "contIntegration": ["https://github.com/ropensci/melt/actions/workflows/R-CMD-check.yaml", "https://github.com/ropensci/melt/actions?query=workflow%3Apkgcheck", "https://app.codecov.io/gh/ropensci/melt?branch=main"],
+  "contIntegration": ["https://github.com/ropensci/melt/actions/workflows/R-CMD-check.yaml", "https://app.codecov.io/gh/ropensci/melt?branch=main"],
   "developmentStatus": "https://www.repostatus.org/#active",
   "review": {
     "@type": "Review",
