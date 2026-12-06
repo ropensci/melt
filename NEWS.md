@@ -1,3 +1,8 @@
+# melt 1.11.5
+## BUG FIXES
+* Compiler warnings about deprecated singular value decomposition options in 'Eigen' 5.0.x (RcppEigen 0.5.0.1 or later) are fixed. Earlier versions of 'Eigen' are still supported.
+
+
 # melt 1.11.4
 ## MINOR IMPROVEMENTS
 * The internal pseudo-random number generator has been switched from Xoshiro256+ to Xoshiro256++ with the release of the new dqrng package.
