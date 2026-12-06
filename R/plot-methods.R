@@ -38,7 +38,7 @@ setMethod("plot", "EL", function(x, ...) {
 #'   observation index.
 setMethod("plot", "ELD", function(x, ...) {
   args <- list(...)
-  if (!exists("xlab", args)) {
+  if (!exists("main", args)) {
     args$main <- "Empirical Likelihood Displacement"
   }
   if (!exists("ylab", args)) {

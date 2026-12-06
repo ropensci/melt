@@ -85,6 +85,10 @@ validate_hypotheses <- function(rhs, lhs, p, pnames) {
     stop("either `rhs` or `lhs` must be provided.")
   } else if (is.null(lhs)) {
     rhs <- validate_rhses(rhs, p)
+    stopifnot(
+      "`rhs` and `lhs` have incompatible dimensions." =
+        all(diff(attr(rhs, "q")) == p)
+    )
     lhs <- matrix(rep(diag(1, nrow = p, ncol = p), attr(rhs, "m")),
       ncol = p,
       byrow = TRUE

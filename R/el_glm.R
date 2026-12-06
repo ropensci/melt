@@ -131,6 +131,7 @@ el_glm <- function(formula,
     print(family)
     stop("`family` not recognized.")
   }
+  method <- validate_family(family)
   if (missing(data)) {
     data <- environment(formula)
   }
@@ -205,7 +206,6 @@ el_glm <- function(formula,
     singular.ok = FALSE
   )
   pnames <- names(fit$coefficients)
-  method <- validate_family(fit$family)
   s <- if (is.null(offset)) rep.int(0, length(y)) else offset
   mm <- cbind(s, fit$y, x)
   n <- nrow(mm)

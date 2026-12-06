@@ -21,21 +21,15 @@ describe_hypothesis <- function(rhs,
   for (i in seq_len(nrow(lhs))) {
     # Indices of the nonzero elements
     idx <- abs(lhs[i, ]) > sqrt(.Machine$double.eps)
-    h <- as.character(lhs[i, idx])
-    # Append "+" symbols to the positive elements
-    h <- ifelse(h > 0, paste0("+", h), h)
-    # Add a space after the symbols
-    h <- gsub("-", "- ", h, fixed = TRUE)
-    h <- gsub("+", "+ ", h, fixed = TRUE)
-    # Replace any "+ 1" ("- 1") with "+" ("-")
-    h <- gsub("^\\+\\s1$", "+", h)
-    h <- gsub("^\\-\\s1$", "-", h)
-    # Append the names of the corresponding variables and concatenate the vector
-    h <- paste(h, pnames[idx], collapse = " ")
-    # Remove any leading " + "
-    h <- gsub("^\\+\\s", "", h)
-    # Replace any leading "- " with "-"
-    h <- gsub("^\\-\\s", "-", h)
+    v <- lhs[i, idx]
+    # Magnitudes of the nonzero elements; a coefficient of one is omitted
+    mag <- as.character(abs(v))
+    h <- ifelse(mag == "1", pnames[idx], paste(mag, pnames[idx]))
+    # Take the signs from the numbers, not from the formatted strings
+    h <- paste(ifelse(v > 0, "+", "-"), h, collapse = " ")
+    # Remove any leading "+ " and replace any leading "- " with "-"
+    h <- sub("^\\+ ", "", h)
+    h <- sub("^- ", "-", h)
     # Append the corresponding element of `rhs`
     h <- paste(h, "=", r[i])
     out[i] <- h

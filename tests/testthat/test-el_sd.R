@@ -56,3 +56,13 @@ test_that("Conversion between `logl` and `loglr`.", {
   w <- weights(fit2)
   expect_equal(logL(fit2) + sum(w * (log(n) - log(w))), logLR(fit2))
 })
+
+test_that("Named `sd`.", {
+  fit <- el_sd(women$height, mean = 65, sd = c(s = 5))
+  expect_s4_class(fit, "SD")
+  expect_identical(names(getOptim(fit)$par), "s")
+  expect_identical(
+    logLR(fit),
+    logLR(el_sd(women$height, mean = 65, sd = 5))
+  )
+})

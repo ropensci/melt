@@ -26,6 +26,8 @@ test_that("Invalid `family`.", {
     family = inverse.gaussian("identity"),
     data = airquality
   ))
+  expect_error(el_glm(mpg ~ 0, family = Gamma, data = mtcars))
+  expect_error(el_glm(wool ~ 0, family = quasibinomial, data = warpbreaks))
 })
 
 test_that("Invalid `data`.", {

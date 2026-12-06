@@ -88,9 +88,10 @@ Eigen::VectorXd mele_lm(const Eigen::Ref<const Eigen::MatrixXd> &x,
   if (w.size() == 0) {
     return xmat.colPivHouseholderQr().solve(y);
   } else {
-    const Eigen::MatrixXd wsqrt =
-        Eigen::MatrixXd(w.sqrt().matrix().asDiagonal());
-    return (wsqrt * xmat).colPivHouseholderQr().solve(wsqrt * y);
+    const Eigen::VectorXd wsqrt = w.sqrt().matrix();
+    return (wsqrt.asDiagonal() * xmat)
+        .colPivHouseholderQr()
+        .solve(wsqrt.asDiagonal() * y);
   }
 }
 

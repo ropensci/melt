@@ -1159,12 +1159,12 @@ critVal(elt_mean)
 @
 %
 We apply the \({F}\) and bootstrap calibrations to \code{fit_mean} at a
-significance level of \({0.05}\). The number of threads is increased to four
+significance level of \({0.05}\). The number of threads is set to two
 with \({100000}\) bootstrap replicates in \fct{el\_control}.
 %
 <<elt-f-boot>>=
 ctrl <- el_control(
-  maxit = 10000, tol = 1e-04, nthreads = 4, b = 100000, step = 1e-05
+  maxit = 10000, tol = 1e-04, nthreads = 2, b = 100000, step = 1e-05
 )
 (elt_mean_f <- elt(fit_mean,
   rhs = c(0, 0.5), calibrate = "F", control = ctrl

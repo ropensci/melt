@@ -5,6 +5,10 @@ test_that("Invalid `rhs`.", {
   expect_error(elmt(fit, rhs = matrix(c(30, -1, -1), ncol = 3)))
   expect_error(elmt(fit, rhs = Inf))
   expect_error(elmt(fit, rhs = list(c(1, 1, 1), c(1, 1, 1, 1))))
+  expect_error(
+    elmt(fit, rhs = list(c(30, -1), c(-1, 0, 0, 0))),
+    "incompatible dimensions"
+  )
 })
 
 test_that("Invalid `lhs`.", {
@@ -145,4 +149,19 @@ test_that("`el_glm()` (poisson - log).", {
   rhs <- c(2, 0)
   expect_s4_class(elmt(fit, rhs = rhs, lhs = lhs), "ELMT")
   expect_s4_class(elmt(wfit, rhs = rhs, lhs = lhs), "ELMT")
+})
+
+test_that("Hypotheses are described with the correct signs.", {
+  expect_identical(
+    describe_hypothesis(0, matrix(c(1, -1e-05, 2e+20), nrow = 1),
+      pnames = c("a", "b", "c")
+    ),
+    "a - 1e-05 b + 2e+20 c = 0"
+  )
+  expect_identical(
+    describe_hypothesis(c(1.5, 0), rbind(c(-1, 0, 1), c(0, -0.25, 3)),
+      pnames = c("a", "b", "c")
+    ),
+    c("-a + c = 1.5", "-0.25 b + 3 c = 0.0")
+  )
 })
