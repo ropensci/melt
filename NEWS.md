@@ -2,6 +2,59 @@
 ## BUG FIXES
 * Compiler warnings about deprecated singular value decomposition options in 'Eigen' 5.0.x (RcppEigen 0.5.0.1 or later) are fixed. Earlier versions of 'Eigen' are still supported.
 
+* Constrained optimization for `el_glm()` fits with the `quasipoisson` family used incorrect gradients for all links (and an incorrect mean for the `"sqrt"` link). Significance tests, `elt()` with `lhs`, `confint()`, `confreg()`, and `elmt()` now give different results for these models; the tests for the coefficients agree with the `poisson` family.
+
+* Bootstrap calibration in `elt()` now resamples the weights together with the observations for weighted fits, and uses the correct null transformation for the `"sqrt"` link of `poisson` and `quasipoisson` families. Bootstrap critical values change for these models.
+
+* `elt()` with `lhs = NULL` on a `quasipoisson` fit no longer includes the dispersion parameter in `rhs`.
+
+* Constrained optimization no longer returns `NaN` or the initial value when a step produces a `NaN` objective; it stops at the last valid iterate.
+
+* `confint()` and `confreg()` no longer loop indefinitely when `tol` is at the floating-point resolution of the interval endpoints.
+
+* Convergence flags of the significance tests are no longer subject to a data race when `nthreads` is greater than one.
+
+* 'Eigen' is compiled with `EIGEN_DONT_PARALLELIZE`, so that only `nthreads` controls the number of threads.
+
+* `elt()` now gives an error for adjusted empirical likelihood calibration (`calibrate = "ael"`) with weighted fits, and accepts `calibrate` in any case for `el_sd()` and `quasipoisson` fits.
+
+* `el_mean()`, `el_sd()`, and `el_eval()` now give an error for zero weights, as `el_lm()` and `el_glm()` already do and as the documentation requires.
+
+* Integer data, parameters, `rhs`, and `lhs` are now accepted.
+
+* Character `lhs` is parsed correctly when a parameter name contains another name or regular expression metacharacters (e.g., `wt` and `I(wt^2)`).
+
+* `elmt()` checks that each `rhs` element matches the number of parameters when `lhs = NULL`.
+
+* `el_glm()` validates `family` before fitting, including for empty models, and calls `stats::glm.control()` directly.
+
+* `eld()` uses the correct offsets for `el_glm()` fits with an offset, and checks the `data` slot before computing.
+
+* `confreg()` rejects a numeric `parm` outside the parameter range and checks `parm` by index rather than by estimate.
+
+* `confint()` with `level` of 0 or 1 now returns the correct limits and names.
+
+* The `cstr` element of `optim` now reports whether constrained optimization was performed.
+
+* `el_sd()` names the `par` element of `optim`.
+
+* Hypothesis descriptions are correct for coefficients printed in scientific notation.
+
+* `print()` and `show()` methods: `summary()` of an `EL` object that did not converge prints again, extra arguments are no longer pasted into the output or passed to `deparse()`, and empty linear models no longer print `Model: NA`. Objects print with their `show()` methods even when the methods package is not attached.
+
+* Bootstrap calibration and `elmt()` work when the stats package is not attached.
+
+* `plot()` for `ELD` objects keeps a user-supplied `main`.
+
+* Weighted `el_lm()` no longer forms a dense n-by-n weight matrix.
+
+## MINOR IMPROVEMENTS
+* 'dqrng' (>= 0.4.0) is required for the Xoshiro256++ generator, and 'ggplot2' (>= 3.4.0) is required for the vignette.
+
+* Documentation has been corrected where it contradicted the code, including the description of `seed` and `nthreads` in `el_control()`.
+
+* Tests, examples, and vignettes use at most two threads.
+
 
 # melt 1.11.4
 ## MINOR IMPROVEMENTS
