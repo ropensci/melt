@@ -62,11 +62,21 @@ Rcpp::NumericVector compute_bootstrap_calibration(
     for (int i = 0; i < B; ++i)
     {
       Eigen::MatrixXd boot_g(g0.rows(), g0.cols());
+      Eigen::ArrayXd boot_w(w.size());
       for (int j = 0; j < g0.rows(); ++j)
       {
-        boot_g.row(j) = g0.row(u(lgen));
+        const int k = u(lgen);
+        boot_g.row(j) = g0.row(k);
+        if (w.size() != 0)
+        {
+          boot_w[j] = w[k];
+        }
       }
-      const EL el(boot_g, maxit_l, tol_l, test_th, w);
+      if (w.size() != 0)
+      {
+        boot_w *= static_cast<double>(g0.rows()) / boot_w.sum();
+      }
+      const EL el(boot_g, maxit_l, tol_l, test_th, boot_w);
       boot_statistic[i] = 2.0 * el.nllr;
     }
   #ifdef _OPENMP

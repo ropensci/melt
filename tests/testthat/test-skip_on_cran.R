@@ -23,7 +23,15 @@ test_that("Bootstrap calibration for `elt()`.", {
   expect_s4_class(elt(fit5, rhs = coef(fit5), calibrate = "boot"), "ELT")
   expect_s4_class(elt(fit6, rhs = coef(fit6), calibrate = "boot"), "ELT")
   expect_s4_class(elt(fit7, rhs = coef(fit7), calibrate = "boot"), "ELT")
-  expect_s4_class(elt(fit8, rhs = coef(fit8), calibrate = "boot"), "ELT")
+  expect_lt(critVal(elt(fit8,
+    rhs = coef(fit8), calibrate = "boot",
+    control = el_control(b = 1000L, seed = 1L, nthreads = 1L)
+  )), 100)
+  fit11 <- el_glm(gear ~ 1, family = poisson("sqrt"), data = mtcars)
+  expect_s4_class(elt(fit11,
+    rhs = coef(fit11), calibrate = "boot",
+    control = el_control(b = 500L, seed = 1L, nthreads = 1L)
+  ), "ELT")
   expect_s4_class(elt(fit9, rhs = coef(fit9), calibrate = "boot"), "ELT")
   expect_s4_class(elt(fit10, rhs = coef(fit10), calibrate = "boot"), "ELT")
 })
@@ -525,4 +533,13 @@ test_that("`quasipoisson` and `poisson` give the same tests for coefficients.", 
       tolerance = 1e-06
     )
   }
+})
+
+test_that("Bootstrap calibration resamples weights with observations.", {
+  skip_on_cran()
+  ctrl <- el_control(b = 1000L, seed = 1L, nthreads = 1L)
+  wfit <- el_lm(fruit ~ trt, data = thiamethoxam, weights = visit)
+  expect_lt(critVal(elt(wfit,
+    rhs = coef(wfit), calibrate = "boot", control = ctrl
+  )), 20)
 })

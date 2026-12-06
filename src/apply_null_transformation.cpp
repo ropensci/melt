@@ -170,10 +170,6 @@ Eigen::MatrixXd x0_poi_sqrt(const Eigen::Ref<const Eigen::MatrixXd> &x,
   const Eigen::VectorXd s = x.col(0);
   const Eigen::ArrayXd y = x.col(1);
   const Eigen::MatrixXd xmat = x.rightCols(x.cols() - 2);
-  return xmat.array().colwise() *
-         (2.0 * y * inverse(DBL_EPSILON + (xmat * par + s).array()) -
-          2.0 * (xmat * par + s).array());
-
   Eigen::MatrixXd out = x;
   out.col(1) = (xmat * par + s).array().square() +
                (xmat * par + s).array() *

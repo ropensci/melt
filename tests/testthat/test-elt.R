@@ -154,3 +154,32 @@ test_that("`QGLM` class.", {
   expect_s4_class(out2, "ELT")
   expect_s4_class(out3, "ELT")
 })
+
+test_that("`calibrate` is case-insensitive.", {
+  fit <- el_sd(women$height, mean = 65, sd = 4)
+  expect_identical(
+    pVal(elt(fit, rhs = 1, calibrate = "CHISQ")),
+    pVal(elt(fit, rhs = 1, calibrate = "chisq"))
+  )
+  expect_error(
+    elt(fit, rhs = 1, lhs = 1, calibrate = "BOOT"),
+    "Bootstrap calibration is applicable only"
+  )
+  fit2 <- el_glm(gear ~ mpg, family = quasipoisson("log"), data = mtcars)
+  expect_identical(
+    pVal(elt(fit2, rhs = coef(fit2), calibrate = "AEL")),
+    pVal(elt(fit2, rhs = coef(fit2), calibrate = "ael"))
+  )
+})
+
+test_that("AEL calibration is not applicable with weights.", {
+  w <- seq_along(women$height)
+  fit <- el_mean(women$height, par = 65, weights = w)
+  fit2 <- el_sd(women$height, mean = 65, sd = 4, weights = w)
+  fit3 <- el_glm(gear ~ mpg,
+    family = quasipoisson("log"), data = mtcars, weights = wt
+  )
+  expect_error(elt(fit, rhs = 66, calibrate = "ael"), "with weights")
+  expect_error(elt(fit2, rhs = 4, calibrate = "ael"), "with weights")
+  expect_error(elt(fit3, rhs = coef(fit3), calibrate = "ael"), "with weights")
+})

@@ -37,6 +37,9 @@ setMethod("elt", "EL", function(object,
     par <- h$r
     out <- compute_EL(method, par, getData(object), maxit_l, tol_l, th, w)
     if (isTRUE(calibrate == "ael")) {
+      stopifnot(
+        "AEL calibration is not applicable with weights." = length(w) == 0L
+      )
       if (is.null(an)) {
         n <- nobs(object)
         an <- log(n) / 2
@@ -110,7 +113,7 @@ setMethod("elt", "QGLM", function(object,
   pnames <- nm[-getNumPar(object)]
   h <- validate_hypothesis(rhs, lhs, getNumPar(object) - 1L, pnames)
   assert_number(alpha, lower = 0, upper = 1, finite = TRUE)
-  assert_choice(tolower(calibrate), c("ael", "boot", "chisq", "f"))
+  calibrate <- assert_choice(tolower(calibrate), c("ael", "boot", "chisq", "f"))
   method <- getMethodEL(object)
   maxit <- control@maxit
   maxit_l <- control@maxit_l
@@ -131,6 +134,9 @@ setMethod("elt", "QGLM", function(object,
     }
     out <- compute_EL(method, par, getData(object), maxit_l, tol_l, th, w)
     if (isTRUE(calibrate == "ael")) {
+      stopifnot(
+        "AEL calibration is not applicable with weights." = length(w) == 0L
+      )
       if (is.null(an)) {
         n <- nobs(object)
         an <- log(n) / 2
@@ -201,7 +207,7 @@ setMethod("elt", "SD", function(object,
   pnames <- names(getOptim(object)$par)
   h <- validate_hypothesis(rhs, lhs, getNumPar(object), pnames)
   assert_number(alpha, lower = 0, upper = 1, finite = TRUE)
-  assert_choice(tolower(calibrate), c("ael", "boot", "chisq", "f"))
+  calibrate <- assert_choice(tolower(calibrate), c("ael", "boot", "chisq", "f"))
   maxit_l <- control@maxit_l
   tol_l <- control@tol_l
   th <- control@th
@@ -218,6 +224,9 @@ setMethod("elt", "SD", function(object,
     )
     out <- compute_EL("sd", par, getData(object), maxit_l, tol_l, th, w)
     if (isTRUE(calibrate == "ael")) {
+      stopifnot(
+        "AEL calibration is not applicable with weights." = length(w) == 0L
+      )
       if (is.null(an)) {
         n <- nobs(object)
         an <- log(n) / 2
