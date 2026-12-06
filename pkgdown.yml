@@ -4,7 +4,7 @@ pkgdown_sha: ~
 articles:
   model: model.html
   performance: performance.html
-last_built: 2026-12-06T07:05Z
+last_built: 2026-12-06T07:18Z
 urls:
   reference: https://docs.ropensci.org/melt/reference
   article: https://docs.ropensci.org/melt/articles

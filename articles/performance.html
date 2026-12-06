@@ -135,16 +135,16 @@ we set a large threshold value using <code><a href="../reference/el_control.html
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;  expr        min         lq        mean      median          uq        max</span></span>
-<span><span class="co">#&gt;  n1e2    281.369    315.743    363.0591    346.2810    401.8875    493.868</span></span>
-<span><span class="co">#&gt;  n1e3    724.521    853.491   1969.3165    926.3545   1013.9815 101397.069</span></span>
-<span><span class="co">#&gt;  n1e4   6715.770   7844.718   9249.7869   9400.7200  10011.6510  13475.955</span></span>
-<span><span class="co">#&gt;  n1e5 148824.890 200902.387 239267.5185 230747.3645 291810.8900 399359.135</span></span>
-<span><span class="co">#&gt;  neval cld</span></span>
-<span><span class="co">#&gt;    100  a </span></span>
-<span><span class="co">#&gt;    100  a </span></span>
-<span><span class="co">#&gt;    100  a </span></span>
-<span><span class="co">#&gt;    100   b</span></span>
+<span><span class="co">#&gt;  expr        min          lq        mean     median         uq        max neval</span></span>
+<span><span class="co">#&gt;  n1e2    326.396    368.2735    424.7788    408.333    486.349    591.751   100</span></span>
+<span><span class="co">#&gt;  n1e3    812.269    950.2355   2314.7067   1036.117   1157.323 121061.243   100</span></span>
+<span><span class="co">#&gt;  n1e4   6939.662   8169.2180   9520.1681   9523.639  10131.695  15678.934   100</span></span>
+<span><span class="co">#&gt;  n1e5 118711.666 208678.4485 249057.2243 250003.921 313470.459 473596.760   100</span></span>
+<span><span class="co">#&gt;  cld</span></span>
+<span><span class="co">#&gt;   a </span></span>
+<span><span class="co">#&gt;   a </span></span>
+<span><span class="co">#&gt;   a </span></span>
+<span><span class="co">#&gt;    b</span></span>
 <span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/autoplot.html" class="external-link">autoplot</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Warning: `aes_string()` was deprecated in ggplot2 3.0.0.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Please use tidy evaluation idioms with `aes()`.</span></span>
@@ -187,11 +187,11 @@ sizes.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">result2</span></span>
 <span><span class="co">#&gt; Unit: microseconds</span></span>
-<span><span class="co">#&gt;  expr       min          lq       mean      median         uq        max neval</span></span>
-<span><span class="co">#&gt;    p5   451.511    520.3355    565.360    556.5335    596.689    900.922   100</span></span>
-<span><span class="co">#&gt;   p25  1597.369   1673.0430   1825.396   1720.8540   1780.838   5336.671   100</span></span>
-<span><span class="co">#&gt;  p100 10156.034  11310.1025  12545.223  11931.2375  13617.547  23750.856   100</span></span>
-<span><span class="co">#&gt;  p400 99284.183 109355.8740 124297.969 116855.1585 132608.475 307406.040   100</span></span>
+<span><span class="co">#&gt;  expr       min         lq        mean      median          uq        max neval</span></span>
+<span><span class="co">#&gt;    p5   522.969    561.175    619.5574    618.8765    671.9805    776.266   100</span></span>
+<span><span class="co">#&gt;   p25  1691.268   1754.637   1977.2914   1848.8530   1899.6585   7176.455   100</span></span>
+<span><span class="co">#&gt;  p100 10317.160  11464.664  12874.1454  12541.0315  13907.7115  25758.591   100</span></span>
+<span><span class="co">#&gt;  p400 91000.047 101278.595 116807.2900 109486.4555 124899.9835 324735.817   100</span></span>
 <span><span class="co">#&gt;  cld</span></span>
 <span><span class="co">#&gt;  a  </span></span>
 <span><span class="co">#&gt;  a  </span></span>
