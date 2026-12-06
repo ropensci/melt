@@ -40,7 +40,36 @@
 <h2 class="pkg-version" data-toc-text="1.11.5" id="melt-1115">melt 1.11.5<a class="anchor" aria-label="anchor" href="#melt-1115"></a></h2>
 <div class="section level3">
 <h3 id="bug-fixes-1-11-5">BUG FIXES<a class="anchor" aria-label="anchor" href="#bug-fixes-1-11-5"></a></h3>
-<ul><li>Compiler warnings about deprecated singular value decomposition options in ‘Eigen’ 5.0.x (RcppEigen 0.5.0.1 or later) are fixed. Earlier versions of ‘Eigen’ are still supported.</li>
+<ul><li><p>Compiler warnings about deprecated singular value decomposition options in ‘Eigen’ 5.0.x (RcppEigen 0.5.0.1 or later) are fixed. Earlier versions of ‘Eigen’ are still supported.</p></li>
+<li><p>Constrained optimization for <code><a href="../reference/el_glm.html">el_glm()</a></code> fits with the <code>quasipoisson</code> family used incorrect gradients for all links (and an incorrect mean for the <code>"sqrt"</code> link). Significance tests, <code><a href="../reference/elt.html">elt()</a></code> with <code>lhs</code>, <code><a href="../reference/confint.html">confint()</a></code>, <code><a href="../reference/confreg.html">confreg()</a></code>, and <code><a href="../reference/elmt.html">elmt()</a></code> now give different results for these models; the tests for the coefficients agree with the <code>poisson</code> family.</p></li>
+<li><p>Bootstrap calibration in <code><a href="../reference/elt.html">elt()</a></code> now resamples the weights together with the observations for weighted fits, and uses the correct null transformation for the <code>"sqrt"</code> link of <code>poisson</code> and <code>quasipoisson</code> families. Bootstrap critical values change for these models.</p></li>
+<li><p><code><a href="../reference/elt.html">elt()</a></code> with <code>lhs = NULL</code> on a <code>quasipoisson</code> fit no longer includes the dispersion parameter in <code>rhs</code>.</p></li>
+<li><p>Constrained optimization no longer returns <code>NaN</code> or the initial value when a step produces a <code>NaN</code> objective; it stops at the last valid iterate.</p></li>
+<li><p><code><a href="../reference/confint.html">confint()</a></code> and <code><a href="../reference/confreg.html">confreg()</a></code> no longer loop indefinitely when <code>tol</code> is at the floating-point resolution of the interval endpoints.</p></li>
+<li><p>Convergence flags of the significance tests are no longer subject to a data race when <code>nthreads</code> is greater than one.</p></li>
+<li><p>‘Eigen’ is compiled with <code>EIGEN_DONT_PARALLELIZE</code>, so that only <code>nthreads</code> controls the number of threads.</p></li>
+<li><p><code><a href="../reference/elt.html">elt()</a></code> now gives an error for adjusted empirical likelihood calibration (<code>calibrate = "ael"</code>) with weighted fits, and accepts <code>calibrate</code> in any case for <code><a href="../reference/el_sd.html">el_sd()</a></code> and <code>quasipoisson</code> fits.</p></li>
+<li><p><code><a href="../reference/el_mean.html">el_mean()</a></code>, <code><a href="../reference/el_sd.html">el_sd()</a></code>, and <code><a href="../reference/el_eval.html">el_eval()</a></code> now give an error for zero weights, as <code><a href="../reference/el_lm.html">el_lm()</a></code> and <code><a href="../reference/el_glm.html">el_glm()</a></code> already do and as the documentation requires.</p></li>
+<li><p>Integer data, parameters, <code>rhs</code>, and <code>lhs</code> are now accepted.</p></li>
+<li><p>Character <code>lhs</code> is parsed correctly when a parameter name contains another name or regular expression metacharacters (e.g., <code>wt</code> and <code>I(wt^2)</code>).</p></li>
+<li><p><code><a href="../reference/elmt.html">elmt()</a></code> checks that each <code>rhs</code> element matches the number of parameters when <code>lhs = NULL</code>.</p></li>
+<li><p><code><a href="../reference/el_glm.html">el_glm()</a></code> validates <code>family</code> before fitting, including for empty models, and calls <code><a href="https://rdrr.io/r/stats/glm.control.html" class="external-link">stats::glm.control()</a></code> directly.</p></li>
+<li><p><code><a href="../reference/eld.html">eld()</a></code> uses the correct offsets for <code><a href="../reference/el_glm.html">el_glm()</a></code> fits with an offset, and checks the <code>data</code> slot before computing.</p></li>
+<li><p><code><a href="../reference/confreg.html">confreg()</a></code> rejects a numeric <code>parm</code> outside the parameter range and checks <code>parm</code> by index rather than by estimate.</p></li>
+<li><p><code><a href="../reference/confint.html">confint()</a></code> with <code>level</code> of 0 or 1 now returns the correct limits and names.</p></li>
+<li><p>The <code>cstr</code> element of <code>optim</code> now reports whether constrained optimization was performed.</p></li>
+<li><p><code><a href="../reference/el_sd.html">el_sd()</a></code> names the <code>par</code> element of <code>optim</code>.</p></li>
+<li><p>Hypothesis descriptions are correct for coefficients printed in scientific notation.</p></li>
+<li><p><code><a href="../reference/print.html">print()</a></code> and <code>show()</code> methods: <code><a href="../reference/summary.html">summary()</a></code> of an <code>EL</code> object that did not converge prints again, extra arguments are no longer pasted into the output or passed to <code><a href="https://rdrr.io/r/base/deparse.html" class="external-link">deparse()</a></code>, and empty linear models no longer print <code>Model: NA</code>. Objects print with their <code>show()</code> methods even when the methods package is not attached.</p></li>
+<li><p>Bootstrap calibration and <code><a href="../reference/elmt.html">elmt()</a></code> work when the stats package is not attached.</p></li>
+<li><p><code><a href="../reference/plot.html">plot()</a></code> for <code>ELD</code> objects keeps a user-supplied <code>main</code>.</p></li>
+<li><p>Weighted <code><a href="../reference/el_lm.html">el_lm()</a></code> no longer forms a dense n-by-n weight matrix.</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="minor-improvements-1-11-5">MINOR IMPROVEMENTS<a class="anchor" aria-label="anchor" href="#minor-improvements-1-11-5"></a></h3>
+<ul><li><p>‘dqrng’ (&gt;= 0.4.0) is required for the Xoshiro256++ generator, and ‘ggplot2’ (&gt;= 3.4.0) is required for the vignette.</p></li>
+<li><p>Documentation has been corrected where it contradicted the code, including the description of <code>seed</code> and <code>nthreads</code> in <code><a href="../reference/el_control.html">el_control()</a></code>.</p></li>
+<li><p>Tests, examples, and vignettes use at most two threads.</p></li>
 </ul></div>
 </div>
     <div class="section level2">

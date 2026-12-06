@@ -8,6 +8,126 @@
   options in ‘Eigen’ 5.0.x (RcppEigen 0.5.0.1 or later) are fixed.
   Earlier versions of ‘Eigen’ are still supported.
 
+- Constrained optimization for
+  [`el_glm()`](https://docs.ropensci.org/melt/reference/el_glm.md) fits
+  with the `quasipoisson` family used incorrect gradients for all links
+  (and an incorrect mean for the `"sqrt"` link). Significance tests,
+  [`elt()`](https://docs.ropensci.org/melt/reference/elt.md) with `lhs`,
+  [`confint()`](https://docs.ropensci.org/melt/reference/confint.md),
+  [`confreg()`](https://docs.ropensci.org/melt/reference/confreg.md),
+  and [`elmt()`](https://docs.ropensci.org/melt/reference/elmt.md) now
+  give different results for these models; the tests for the
+  coefficients agree with the `poisson` family.
+
+- Bootstrap calibration in
+  [`elt()`](https://docs.ropensci.org/melt/reference/elt.md) now
+  resamples the weights together with the observations for weighted
+  fits, and uses the correct null transformation for the `"sqrt"` link
+  of `poisson` and `quasipoisson` families. Bootstrap critical values
+  change for these models.
+
+- [`elt()`](https://docs.ropensci.org/melt/reference/elt.md) with
+  `lhs = NULL` on a `quasipoisson` fit no longer includes the dispersion
+  parameter in `rhs`.
+
+- Constrained optimization no longer returns `NaN` or the initial value
+  when a step produces a `NaN` objective; it stops at the last valid
+  iterate.
+
+- [`confint()`](https://docs.ropensci.org/melt/reference/confint.md) and
+  [`confreg()`](https://docs.ropensci.org/melt/reference/confreg.md) no
+  longer loop indefinitely when `tol` is at the floating-point
+  resolution of the interval endpoints.
+
+- Convergence flags of the significance tests are no longer subject to a
+  data race when `nthreads` is greater than one.
+
+- ‘Eigen’ is compiled with `EIGEN_DONT_PARALLELIZE`, so that only
+  `nthreads` controls the number of threads.
+
+- [`elt()`](https://docs.ropensci.org/melt/reference/elt.md) now gives
+  an error for adjusted empirical likelihood calibration
+  (`calibrate = "ael"`) with weighted fits, and accepts `calibrate` in
+  any case for
+  [`el_sd()`](https://docs.ropensci.org/melt/reference/el_sd.md) and
+  `quasipoisson` fits.
+
+- [`el_mean()`](https://docs.ropensci.org/melt/reference/el_mean.md),
+  [`el_sd()`](https://docs.ropensci.org/melt/reference/el_sd.md), and
+  [`el_eval()`](https://docs.ropensci.org/melt/reference/el_eval.md) now
+  give an error for zero weights, as
+  [`el_lm()`](https://docs.ropensci.org/melt/reference/el_lm.md) and
+  [`el_glm()`](https://docs.ropensci.org/melt/reference/el_glm.md)
+  already do and as the documentation requires.
+
+- Integer data, parameters, `rhs`, and `lhs` are now accepted.
+
+- Character `lhs` is parsed correctly when a parameter name contains
+  another name or regular expression metacharacters (e.g., `wt` and
+  `I(wt^2)`).
+
+- [`elmt()`](https://docs.ropensci.org/melt/reference/elmt.md) checks
+  that each `rhs` element matches the number of parameters when
+  `lhs = NULL`.
+
+- [`el_glm()`](https://docs.ropensci.org/melt/reference/el_glm.md)
+  validates `family` before fitting, including for empty models, and
+  calls
+  [`stats::glm.control()`](https://rdrr.io/r/stats/glm.control.html)
+  directly.
+
+- [`eld()`](https://docs.ropensci.org/melt/reference/eld.md) uses the
+  correct offsets for
+  [`el_glm()`](https://docs.ropensci.org/melt/reference/el_glm.md) fits
+  with an offset, and checks the `data` slot before computing.
+
+- [`confreg()`](https://docs.ropensci.org/melt/reference/confreg.md)
+  rejects a numeric `parm` outside the parameter range and checks `parm`
+  by index rather than by estimate.
+
+- [`confint()`](https://docs.ropensci.org/melt/reference/confint.md)
+  with `level` of 0 or 1 now returns the correct limits and names.
+
+- The `cstr` element of `optim` now reports whether constrained
+  optimization was performed.
+
+- [`el_sd()`](https://docs.ropensci.org/melt/reference/el_sd.md) names
+  the `par` element of `optim`.
+
+- Hypothesis descriptions are correct for coefficients printed in
+  scientific notation.
+
+- [`print()`](https://docs.ropensci.org/melt/reference/print.md) and
+  `show()` methods:
+  [`summary()`](https://docs.ropensci.org/melt/reference/summary.md) of
+  an `EL` object that did not converge prints again, extra arguments are
+  no longer pasted into the output or passed to
+  [`deparse()`](https://rdrr.io/r/base/deparse.html), and empty linear
+  models no longer print `Model: NA`. Objects print with their `show()`
+  methods even when the methods package is not attached.
+
+- Bootstrap calibration and
+  [`elmt()`](https://docs.ropensci.org/melt/reference/elmt.md) work when
+  the stats package is not attached.
+
+- [`plot()`](https://docs.ropensci.org/melt/reference/plot.md) for `ELD`
+  objects keeps a user-supplied `main`.
+
+- Weighted
+  [`el_lm()`](https://docs.ropensci.org/melt/reference/el_lm.md) no
+  longer forms a dense n-by-n weight matrix.
+
+### MINOR IMPROVEMENTS
+
+- ‘dqrng’ (\>= 0.4.0) is required for the Xoshiro256++ generator, and
+  ‘ggplot2’ (\>= 3.4.0) is required for the vignette.
+
+- Documentation has been corrected where it contradicted the code,
+  including the description of `seed` and `nthreads` in
+  [`el_control()`](https://docs.ropensci.org/melt/reference/el_control.md).
+
+- Tests, examples, and vignettes use at most two threads.
+
 ## melt 1.11.4
 
 CRAN release: 2024-05-17
